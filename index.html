@@ -11,14 +11,8 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=DotGothic16&display=swap" rel="stylesheet">
     <style>
-        /* 基本フォント設定 */
-        .font-rpg {
-            font-family: 'DotGothic16', monospace;
-        }
-        .font-ud {
-            font-family: 'BIZ UDPGothic', sans-serif;
-        }
-
+        .font-rpg { font-family: 'DotGothic16', monospace; }
+        .font-ud { font-family: 'BIZ UDPGothic', sans-serif; }
         body {
             background-color: #0b132b;
             color: #ffffff;
@@ -26,16 +20,12 @@
             padding: 0;
             overflow-x: hidden;
         }
-
-        /* 初期ドラクエ風ウィンドウ */
         .dq-window {
             background-color: #000000;
             border: 3px solid #ffffff;
             border-radius: 6px;
             box-shadow: 0 0 0 2px #000000, inset 0 0 0 1px #4b5563;
         }
-
-        /* 初期ドラクエ風ボタン */
         .dq-btn {
             background-color: #000000;
             border: 2px solid #ffffff;
@@ -44,52 +34,34 @@
             cursor: pointer;
             transition: background-color 0.1s, transform 0.1s;
         }
-        .dq-btn:hover {
-            background-color: #1f2937;
-        }
-        .dq-btn:active {
-            transform: scale(0.98);
-        }
-
-        /* 点滅カーソル */
-        @keyframes blink {
-            0%, 49% { opacity: 1; }
-            50%, 100% { opacity: 0; }
-        }
-        .cursor-blink {
-            display: inline-block;
-            animation: blink 0.8s infinite;
-        }
-
-        /* 青い海（ドット絵風の波模様） */
+        .dq-btn:hover { background-color: #1f2937; }
+        .dq-btn:active { transform: scale(0.98); }
+        @keyframes blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+        .cursor-blink { display: inline-block; animation: blink 0.8s infinite; }
         .dq-ocean {
             background-color: #1d4ed8;
-            background-image:
-                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 16 16'%3E%3Crect x='2' y='4' width='4' height='1' fill='%233b82f6'/%3E%3Crect x='9' y='11' width='5' height='1' fill='%233b82f6'/%3E%3Crect x='6' y='7' width='3' height='1' fill='%2360a5fa'/%3E%3C/svg%3E");
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 16 16'%3E%3Crect x='2' y='4' width='4' height='1' fill='%233b82f6'/%3E%3Crect x='9' y='11' width='5' height='1' fill='%233b82f6'/%3E%3Crect x='6' y='7' width='3' height='1' fill='%2360a5fa'/%3E%3C/svg%3E");
             background-size: 32px 32px;
             border: 3px solid #ffffff;
             border-radius: 6px;
         }
-
-        /* 日本地図グリッド（角ばったドット調・正確な位置関係） */
         .japan-grid {
             display: grid;
-            grid-template-columns: repeat(18, minmax(0, 1fr));
-            grid-template-rows: repeat(14, 38px);
+            grid-template-columns: repeat(27, minmax(0, 1fr));
+            grid-template-rows: repeat(22, 28px);
             gap: 1px;
-            min-width: 780px;
+            min-width: 950px;
             padding: 12px;
             position: relative;
         }
-
-        /* ドラクエ風の草原＆木のタイルボタン */
         .map-pref-btn {
             background-color: #22c55e;
-            background-image:
-                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 16 16'%3E%3Crect x='5' y='2' width='6' height='2' fill='%2315803d'/%3E%3Crect x='3' y='4' width='10' height='6' fill='%23166534'/%3E%3Crect x='4' y='4' width='6' height='4' fill='%234ade80'/%3E%3Crect x='7' y='10' width='2' height='4' fill='%2378350f'/%3E%3C/svg%3E");
-            background-size: 20px 20px;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Crect width='16' height='16' fill='%2322c55e'/%3E%3Crect x='2' y='2' width='2' height='1' fill='%234ade80'/%3E%3Crect x='11' y='4' width='2' height='1' fill='%234ade80'/%3E%3Crect x='3' y='12' width='2' height='1' fill='%2316a34a'/%3E%3Crect x='12' y='11' width='2' height='1' fill='%2316a34a'/%3E%3Crect x='5' y='2' width='6' height='2' fill='%2315803d'/%3E%3Crect x='3' y='4' width='10' height='5' fill='%23166534'/%3E%3Crect x='4' y='4' width='6' height='3' fill='%234ade80'/%3E%3Crect x='6' y='9' width='4' height='4' fill='%2378350f'/%3E%3C/svg%3E");
+            background-size: 28px 28px;
+            background-position: center;
+            background-repeat: repeat;
             border: 1.5px solid #14532d;
-            border-radius: 0px;
+            border-radius: 3px;
             color: #111827;
             font-size: 0.65rem;
             display: flex;
@@ -101,30 +73,21 @@
             padding: 2px;
             position: relative;
             z-index: 2;
+            overflow: hidden;
         }
         .map-pref-btn:hover {
             transform: scale(1.12);
             z-index: 20;
             box-shadow: 0 0 0 2px #facc15, 0 4px 10px rgba(0, 0, 0, 0.6);
         }
-
-        /* 制覇済み（1〜2難易度クリア） */
-        .map-pref-btn.cleared-part {
-            background-color: #38bdf8;
-            background-image:
-                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 16 16'%3E%3Crect x='5' y='2' width='6' height='2' fill='%230284c7'/%3E%3Crect x='3' y='4' width='10' height='6' fill='%230369a1'/%3E%3Crect x='4' y='4' width='6' height='4' fill='%237dd3fc'/%3E%3Crect x='7' y='10' width='2' height='4' fill='%231e3a8a'/%3E%3C/svg%3E");
-            border-color: #e0f2fe;
-        }
-
-        /* 完全制覇（全3難易度クリア） */
         .map-pref-btn.cleared-all {
-            background-color: #facc15;
-            background-image:
-                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 16 16'%3E%3Crect x='7' y='1' width='2' height='14' fill='%23fef08a'/%3E%3Crect x='1' y='7' width='14' height='2' fill='%23fef08a'/%3E%3Crect x='6' y='6' width='4' height='4' fill='%23ffffff'/%3E%3C/svg%3E");
+            background-color: #eab308;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Crect width='16' height='16' fill='%23facc15'/%3E%3Crect x='2' y='3' width='1' height='1' fill='%23fef9c3'/%3E%3Crect x='13' y='12' width='1' height='1' fill='%23fef9c3'/%3E%3Crect x='7' y='3' width='2' height='10' fill='%23fef08a'/%3E%3Crect x='3' y='7' width='10' height='2' fill='%23fef08a'/%3E%3Crect x='6' y='6' width='4' height='4' fill='%23ffffff'/%3E%3C/svg%3E");
+            background-size: 24px 24px;
+            background-position: center;
+            background-repeat: repeat;
             border-color: #fef9c3;
         }
-
-        /* 白い角丸の名札ラベル */
         .pref-label {
             background-color: rgba(255, 255, 255, 0.94);
             color: #111827;
@@ -137,31 +100,49 @@
             white-space: nowrap;
             box-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
         }
-
-        /* 沖縄用のL字枠 */
+        .pref-icon {
+            display: inline-block;
+            line-height: 1;
+            filter: drop-shadow(0 0 1px #ffffff) drop-shadow(0 0 1px #ffffff);
+        }
+        .map-pref-btn.compact-row {
+            flex-direction: row;
+            gap: 2px;
+            padding: 1px 2px;
+        }
+        .map-pref-btn.compact-row .pref-icon {
+            font-size: 11px;
+        }
+        .map-pref-btn.compact-row .pref-label {
+            font-size: 8px;
+            padding: 0px 3px;
+        }
+        .map-pref-btn.tiny-cell {
+            flex-direction: column;
+            gap: 0px;
+            padding: 0px;
+        }
+        .map-pref-btn.tiny-cell .pref-icon {
+            font-size: 9px;
+        }
+        .map-pref-btn.tiny-cell .pref-label {
+            font-size: 7px;
+            padding: 0px 1px;
+            line-height: 1.05;
+        }
         .okinawa-frame {
-            grid-column: 1 / span 4;
+            grid-column: 1 / span 5;
             grid-row: 2 / span 4;
             border-right: 3px solid #22c55e;
             border-bottom: 3px solid #22c55e;
             pointer-events: none;
             z-index: 1;
         }
-
-        /* 画面表示制御 */
-        .screen {
-            display: none;
-        }
-        .screen.active {
-            display: block;
-        }
-
-        /* サイドビュー戦闘画面（ドット絵の森と空ステージ） */
+        .screen { display: none; }
+        .screen.active { display: block; }
         .battle-scene {
             background:
-                /* ドット絵の白い雲 */
                 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='60' viewBox='0 0 80 30' shape-rendering='crispEdges'%3E%3Crect x='10' y='10' width='16' height='4' fill='%23ffffff'/%3E%3Crect x='14' y='7' width='8' height='3' fill='%23ffffff'/%3E%3Crect x='8' y='12' width='20' height='3' fill='%23e0f2fe'/%3E%3Crect x='50' y='14' width='18' height='4' fill='%23ffffff'/%3E%3Crect x='54' y='11' width='10' height='3' fill='%23ffffff'/%3E%3Crect x='48' y='16' width='22' height='3' fill='%23e0f2fe'/%3E%3C/svg%3E") repeat-x top center / 320px 64px,
-                /* 空のグラデーション */
                 linear-gradient(180deg, #0ea5e9 0%, #38bdf8 40%, #bae6fd 62%, #15803d 62%);
             image-rendering: pixelated;
             border: 3px solid #ffffff;
@@ -171,68 +152,36 @@
             height: 180px;
             box-shadow: inset 0 0 0 2px #0f172a;
         }
-        /* 中景のドット絵の森（地平線に接地） */
         .battle-trees {
             position: absolute;
-            left: 0;
-            right: 0;
-            bottom: 38%;
-            height: 60px;
-            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='128' height='64' viewBox='0 0 64 32' shape-rendering='crispEdges'%3E%3C!-- 奥の低い森 --%3E%3Crect x='0' y='22' width='64' height='10' fill='%2314532d'/%3E%3Crect x='2' y='19' width='10' height='3' fill='%2314532d'/%3E%3Crect x='16' y='17' width='12' height='5' fill='%23166534'/%3E%3Crect x='34' y='19' width='10' height='3' fill='%2314532d'/%3E%3Crect x='48' y='16' width='14' height='6' fill='%23166534'/%3E%3C!-- 手前のドット木1 --%3E%3Crect x='8' y='24' width='2' height='8' fill='%2378350f'/%3E%3Crect x='3' y='16' width='12' height='8' fill='%2315803d'/%3E%3Crect x='5' y='12' width='8' height='4' fill='%2316a34a'/%3E%3Crect x='7' y='9' width='4' height='3' fill='%234ade80'/%3E%3C!-- 手前のドット木2 --%3E%3Crect x='28' y='25' width='2' height='7' fill='%2378350f'/%3E%3Crect x='24' y='19' width='10' height='6' fill='%23166534'/%3E%3Crect x='25' y='15' width='8' height='4' fill='%2315803d'/%3E%3Crect x='27' y='12' width='4' height='3' fill='%2322c55e'/%3E%3C!-- 手前のドット木3 --%3E%3Crect x='49' y='23' width='2' height='9' fill='%2378350f'/%3E%3Crect x='43' y='14' width='14' height='9' fill='%2315803d'/%3E%3Crect x='45' y='10' width='10' height='4' fill='%2316a34a'/%3E%3Crect x='47' y='7' width='6' height='3' fill='%234ade80'/%3E%3C/svg%3E");
-            background-repeat: repeat-x;
-            background-position: bottom center;
-            background-size: 160px 60px;
-            image-rendering: pixelated;
-            pointer-events: none;
+            left: 0; right: 0; bottom: 38%; height: 76px;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='128' height='64' viewBox='0 0 64 32' shape-rendering='crispEdges'%3E%3Crect x='0' y='22' width='64' height='10' fill='%2314532d'/%3E%3Crect x='2' y='19' width='10' height='3' fill='%2314532d'/%3E%3Crect x='16' y='17' width='12' height='5' fill='%23166534'/%3E%3Crect x='34' y='19' width='10' height='3' fill='%2314532d'/%3E%3Crect x='48' y='16' width='14' height='6' fill='%23166534'/%3E%3Crect x='8' y='24' width='2' height='8' fill='%2378350f'/%3E%3Crect x='3' y='16' width='12' height='8' fill='%2315803d'/%3E%3Crect x='5' y='12' width='8' height='4' fill='%2316a34a'/%3E%3Crect x='7' y='9' width='4' height='3' fill='%234ade80'/%3E%3Crect x='28' y='25' width='2' height='7' fill='%2378350f'/%3E%3Crect x='24' y='19' width='10' height='6' fill='%23166534'/%3E%3Crect x='25' y='15' width='8' height='4' fill='%2315803d'/%3E%3Crect x='27' y='12' width='4' height='3' fill='%2322c55e'/%3E%3Crect x='49' y='23' width='2' height='9' fill='%2378350f'/%3E%3Crect x='43' y='14' width='14' height='9' fill='%2315803d'/%3E%3Crect x='45' y='10' width='10' height='4' fill='%2316a34a'/%3E%3Crect x='47' y='7' width='6' height='3' fill='%234ade80'/%3E%3C/svg%3E");
+            background-repeat: repeat-x; background-position: bottom center; background-size: 192px 76px;
+            image-rendering: pixelated; pointer-events: none;
         }
-        /* 手前の草原 */
         .battle-path {
             position: absolute;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            height: 38%;
+            left: 0; right: 0; bottom: 0; height: 38%;
             background-color: #22c55e;
-            background-image:
-                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='68' viewBox='0 0 32 34' shape-rendering='crispEdges'%3E%3Crect width='32' height='34' fill='%2322c55e'/%3E%3C!-- 森の影（上部） --%3E%3Crect x='0' y='0' width='32' height='3' fill='%2315803d'/%3E%3C!-- 草ドット --%3E%3Crect x='2' y='5' width='2' height='2' fill='%234ade80'/%3E%3Crect x='14' y='7' width='2' height='1' fill='%23166534'/%3E%3Crect x='24' y='4' width='2' height='2' fill='%234ade80'/%3E%3Crect x='8' y='15' width='2' height='2' fill='%234ade80'/%3E%3Crect x='19' y='19' width='2' height='1' fill='%23166534'/%3E%3Crect x='27' y='13' width='2' height='2' fill='%234ade80'/%3E%3Crect x='6' y='28' width='2' height='2' fill='%23166534'/%3E%3Crect x='20' y='29' width='2' height='2' fill='%234ade80'/%3E%3C/svg%3E");
-            background-repeat: repeat-x;
-            background-position: bottom center;
-            background-size: 96px 100%;
-            image-rendering: pixelated;
-            pointer-events: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='68' viewBox='0 0 32 34' shape-rendering='crispEdges'%3E%3Crect width='32' height='34' fill='%2322c55e'/%3E%3Crect x='0' y='0' width='32' height='3' fill='%2315803d'/%3E%3Crect x='2' y='5' width='2' height='2' fill='%234ade80'/%3E%3Crect x='14' y='7' width='2' height='1' fill='%23166534'/%3E%3Crect x='24' y='4' width='2' height='2' fill='%234ade80'/%3E%3Crect x='8' y='15' width='2' height='2' fill='%234ade80'/%3E%3Crect x='19' y='19' width='2' height='1' fill='%23166534'/%3E%3Crect x='27' y='13' width='2' height='2' fill='%234ade80'/%3E%3Crect x='6' y='28' width='2' height='2' fill='%23166534'/%3E%3Crect x='20' y='29' width='2' height='2' fill='%234ade80'/%3E%3C/svg%3E");
+            background-repeat: repeat-x; background-position: bottom center; background-size: 96px 100%;
+            image-rendering: pixelated; pointer-events: none;
         }
-        .battle-sprite {
-            transition: transform 0.18s ease, filter 0.18s ease;
-            filter: drop-shadow(0 6px 2px rgba(0, 0, 0, 0.5));
-        }
+        .battle-sprite { transition: transform 0.18s ease, filter 0.18s ease; filter: drop-shadow(0 6px 2px rgba(0, 0, 0, 0.5)); }
         @keyframes hit-shake {
             0%, 100% { transform: translateX(0); filter: brightness(1); }
             25% { transform: translateX(-8px); filter: brightness(2); }
             50% { transform: translateX(8px); filter: brightness(0.6); }
             75% { transform: translateX(-6px); filter: brightness(2); }
         }
-        .anim-hit {
-            animation: hit-shake 0.35s ease;
-        }
-        .anim-attack-left {
-            transform: translateX(-28px) !important;
-        }
-        .anim-attack-right {
-            transform: translateX(28px) !important;
-        }
-        .battle-hud {
-            background: linear-gradient(180deg, #1d4ed8 0%, #1e3a8a 100%);
-            border: 2px solid #ffffff;
-            border-radius: 4px;
-            box-shadow: inset 0 0 0 1px #93c5fd;
-        }
+        .anim-hit { animation: hit-shake 0.35s ease; }
+        .anim-attack-left { transform: translateX(-28px) !important; }
+        .anim-attack-right { transform: translateX(28px) !important; }
     </style>
 </head>
 <body class="min-h-screen flex flex-col items-center justify-start p-2 sm:p-4 font-ud">
 
-    <!-- メインコンテナ -->
     <div class="w-full max-w-5xl mx-auto flex flex-col gap-3">
-
         <!-- 共通ヘッダー -->
         <header class="dq-window px-4 py-2 flex flex-wrap items-center justify-between gap-2 font-rpg">
             <div class="flex items-center gap-2">
@@ -243,6 +192,7 @@
                 <span class="text-green-300">制覇: <strong id="header-cleared-count">0</strong>/47</span>
                 <span class="text-yellow-300">名産品: <strong id="header-item-count">0</strong>/47</span>
                 <span class="text-red-300">苦手: <strong id="header-weak-count">0</strong>問</span>
+                <span class="text-sky-300">収録: <strong id="header-total-q">268</strong>問</span>
                 <span id="save-status-badge" class="hidden sm:inline text-[11px] text-gray-300 bg-gray-900 border border-gray-600 rounded px-1.5 py-0.5">💾 自動保存ON</span>
             </div>
         </header>
@@ -253,7 +203,7 @@
                 <div class="text-5xl sm:text-6xl">🗾</div>
                 <div class="space-y-2">
                     <h2 class="font-rpg text-2xl sm:text-4xl text-yellow-300 tracking-widest">日本列島制覇の旅</h2>
-                    <p class="text-sm sm:text-base text-gray-300">小学校5年生 社会科 教科書準拠 クイズRPG</p>
+                    <p class="text-sm sm:text-base text-gray-300">小学校5年生 社会科 教科書準拠 クイズRPG（全268問収録）</p>
                 </div>
                 <div class="dq-window p-4 text-left text-sm sm:text-base text-gray-200 max-w-xl w-full space-y-2">
                     <p>・47都道府県をめぐり、バトルに勝って<span class="text-yellow-300 font-bold">名産アイテム</span>を集めよう！</p>
@@ -264,23 +214,17 @@
                     <button onclick="startGame()" class="dq-btn px-8 py-3 text-lg text-yellow-300">
                         <span class="cursor-blink mr-2">▶</span>冒険を始める
                     </button>
-                    <button onclick="openWeakMode()" class="dq-btn px-6 py-3 text-base text-red-300">
-                        苦手克服モード
-                    </button>
-                    <button onclick="openCollection()" class="dq-btn px-6 py-3 text-base text-green-300">
-                        名産品図鑑
-                    </button>
+                    <button onclick="openWeakMode()" class="dq-btn px-6 py-3 text-base text-red-300">苦手克服モード</button>
+                    <button onclick="openCollection()" class="dq-btn px-6 py-3 text-base text-green-300">名産品図鑑</button>
                 </div>
             </div>
         </section>
 
-        <!-- 2. 日本地図（都道府県選択）画面 -->
+        <!-- 2. 日本地図画面 -->
         <section id="screen-map" class="screen">
             <div class="dq-window p-3 sm:p-4 flex flex-col gap-3">
                 <div class="flex flex-wrap items-center justify-between gap-2 border-b border-gray-700 pb-2">
-                    <div class="font-rpg text-sm sm:text-base text-yellow-300">
-                        ▶ 冒険する都道府県を選んでください
-                    </div>
+                    <div class="font-rpg text-sm sm:text-base text-yellow-300">▶ 冒険する都道府県を選んでください</div>
                     <div class="flex flex-wrap items-center gap-2 text-xs font-rpg">
                         <span class="flex items-center gap-1"><span class="inline-block w-3 h-3 bg-green-500 border border-green-900"></span>未制覇</span>
                         <span class="flex items-center gap-1"><span class="inline-block w-3 h-3 bg-yellow-400 border border-white"></span>制覇済み</span>
@@ -290,8 +234,6 @@
                         <button onclick="showScreen('screen-title')" class="dq-btn px-2 py-1">戻る</button>
                     </div>
                 </div>
-
-                <!-- 横スクロール可能な青い海の日本地図 -->
                 <div class="dq-ocean overflow-x-auto w-full">
                     <div id="japan-map-grid" class="japan-grid mx-auto">
                         <div class="okinawa-frame"></div>
@@ -300,7 +242,7 @@
             </div>
         </section>
 
-        <!-- 3. 都道府県・難易度選択画面 -->
+        <!-- 3. 都道府県ステージ画面 -->
         <section id="screen-stage" class="screen">
             <div class="dq-window p-5 sm:p-8 flex flex-col gap-5 max-w-2xl mx-auto">
                 <div class="flex items-center justify-between border-b border-gray-700 pb-3">
@@ -313,18 +255,14 @@
                         <div class="text-xs text-yellow-200 mt-1" id="stage-item-name"></div>
                     </div>
                 </div>
-
                 <div class="space-y-3">
                     <p class="font-rpg text-sm text-gray-300">▼ バトル情報（全10問・ライフ制）</p>
-                    <div id="stage-diff-grid" class="grid grid-cols-1 gap-3">
-                        <button onclick="startQuiz()" class="dq-btn p-4 text-center space-y-1">
-                            <div class="font-rpg text-lg text-sky-300">⚔️ バトル開始（10問）</div>
-                            <div class="text-xs text-gray-300">ライフ（❤️❤️❤️）を残してクリアすると名産品を獲得！</div>
-                            <div id="badge-normal" class="text-xs font-bold text-yellow-400">未制覇</div>
-                        </button>
-                    </div>
+                    <button onclick="startQuiz()" class="dq-btn w-full p-4 text-center space-y-1">
+                        <div class="font-rpg text-lg text-sky-300">⚔️ バトル開始（10問）</div>
+                        <div class="text-xs text-gray-300">ライフ（❤️❤️❤️）を残してクリアすると名産品を獲得！</div>
+                        <div id="badge-normal" class="text-xs font-bold text-yellow-400">未制覇</div>
+                    </button>
                 </div>
-
                 <div class="flex justify-end">
                     <button onclick="showScreen('screen-map')" class="dq-btn px-5 py-2 font-rpg text-sm">地図へ戻る</button>
                 </div>
@@ -340,42 +278,27 @@
                     <span id="quiz-life-label" class="text-red-400 tracking-widest">❤️❤️❤️</span>
                     <span id="quiz-progress-label" class="text-green-300"></span>
                 </div>
-
-                <!-- 添付画像風サイドビュー戦闘画面 -->
-                <div class="flex flex-col gap-1.5">
-                    <div class="battle-scene flex items-end justify-between px-6 sm:px-12 pb-6">
-                        <div class="battle-trees"></div>
-                        <div class="battle-path"></div>
-                        <!-- 左側：モンスター -->
-                        <div id="battle-enemy" class="battle-sprite relative z-10 flex flex-col items-center">
-                            <span id="battle-enemy-icon" class="text-5xl sm:text-6xl leading-none select-none">🐝</span>
-                            <span id="battle-enemy-name" class="mt-1 px-2 py-0.5 bg-black/70 border border-white/60 rounded text-[10px] font-rpg text-yellow-200">モンスター</span>
-                        </div>
-                        <!-- 中央：ヒットエフェクト表示 -->
-                        <div id="battle-fx" class="relative z-20 font-rpg text-xl sm:text-2xl font-bold text-yellow-300 drop-shadow-[0_2px_2px_rgba(0,0,0,0.9)] opacity-0 transition-opacity duration-200 mb-8"></div>
-                        <!-- 右側：勇者パーティ -->
-                        <div id="battle-party" class="battle-sprite relative z-10 flex items-end gap-1 sm:gap-2">
-                            <span class="text-4xl sm:text-5xl leading-none select-none -mb-1" title="勇者">🥷</span>
-                        </div>
+                <div class="battle-scene flex items-end justify-between px-6 sm:px-12 pb-6">
+                    <div class="battle-trees"></div>
+                    <div class="battle-path"></div>
+                    <div id="battle-enemy" class="battle-sprite relative z-10 flex flex-col items-center">
+                        <span id="battle-enemy-icon" class="text-5xl sm:text-6xl leading-none select-none">🐝</span>
+                        <span id="battle-enemy-name" class="mt-1 px-2 py-0.5 bg-black/70 border border-white/60 rounded text-[10px] font-rpg text-yellow-200">モンスター</span>
+                    </div>
+                    <div id="battle-fx" class="relative z-20 font-rpg text-xl sm:text-2xl font-bold text-yellow-300 drop-shadow-[0_2px_2px_rgba(0,0,0,0.9)] opacity-0 transition-opacity duration-200 mb-8"></div>
+                    <div id="battle-party" class="battle-sprite relative z-10 flex items-end gap-1 sm:gap-2">
+                        <span class="text-4xl sm:text-5xl leading-none select-none -mb-1" title="勇者">🥷</span>
                     </div>
                 </div>
-
-                <!-- 問題文（UDフォント） -->
                 <div class="bg-gray-900 border border-gray-600 rounded p-4 sm:p-5 text-base sm:text-lg leading-relaxed">
                     <p id="quiz-question-text"></p>
                 </div>
-
-                <!-- 4択ボタン -->
                 <div id="quiz-choices" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
-
-                <!-- 解説エリア -->
                 <div id="quiz-feedback" class="hidden border-2 rounded p-4 space-y-2">
                     <div id="feedback-status" class="font-rpg text-lg"></div>
                     <p id="feedback-explanation" class="text-sm sm:text-base leading-relaxed text-gray-100"></p>
                     <div class="flex justify-end pt-2">
-                        <button id="btn-next-question" onclick="nextQuestion()" class="dq-btn px-6 py-2 font-rpg text-yellow-300">
-                            次へ進む ▶
-                        </button>
+                        <button id="btn-next-question" onclick="nextQuestion()" class="dq-btn px-6 py-2 font-rpg text-yellow-300">次へ進む ▶</button>
                     </div>
                 </div>
             </div>
@@ -409,434 +332,378 @@
                 <div id="collection-grid" class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-6 gap-2 max-h-[65vh] overflow-y-auto pr-1"></div>
             </div>
         </section>
+    </div>
 
+    <div id="modal-msg" class="fixed inset-0 bg-black/70 hidden items-center justify-center z-50 p-4">
+        <div class="dq-window p-6 max-w-sm w-full text-center space-y-4">
+            <p id="modal-msg-text" class="text-sm sm:text-base text-white leading-relaxed"></p>
+            <button onclick="closeModal()" class="dq-btn px-6 py-2 font-rpg text-yellow-300">OK</button>
+        </div>
     </div>
 
     <script>
         // ============================================================
-        // 1. 単元名データ（東京書籍「新編 新しい社会 5」準拠）
-        // ============================================================
-        const UNITS = [
-            'わたしたちの国土',
-            'わたしたちの生活と食料生産',
-            'わたしたちの生活と工業生産',
-            '情報化した社会と産業の発展',
-            'わたしたちの生活と環境'
-        ];
-
-        // ============================================================
-        // 2. 47都道府県データ（日本地図の配置・名産品）
+        // 1. 47都道府県データ（27×22グリッド・実際の位置関係と面積比を再現）
         // ============================================================
         const PREFECTURES = [
-            // 北海道・東北
-            { id: 1,  name: '北海道', region: '北海道', item: 'メロン', icon: '🍈', x: 15, y: 1, w: 3, h: 3 },
-            { id: 2,  name: '青森県', region: '東北', item: 'りんご', icon: '🍎', x: 15, y: 4, w: 2, h: 1 },
-            { id: 3,  name: '岩手県', region: '東北', item: 'わんこそば', icon: '🍜', x: 16, y: 5, w: 1, h: 1 },
-            { id: 5,  name: '秋田県', region: '東北', item: 'きりたんぽ', icon: '🍲', x: 15, y: 5, w: 1, h: 1 },
-            { id: 4,  name: '宮城県', region: '東北', item: '牛たん', icon: '🥩', x: 16, y: 6, w: 1, h: 1 },
-            { id: 6,  name: '山形県', region: '東北', item: 'さくらんぼ', icon: '🍒', x: 15, y: 6, w: 1, h: 1 },
-            { id: 7,  name: '福島県', region: '東北', item: 'もも', icon: '🍑', x: 15, y: 7, w: 2, h: 1 },
-            // 関東
-            { id: 8,  name: '茨城県', region: '関東', item: '納豆', icon: '🫘', x: 16, y: 8, w: 1, h: 1 },
-            { id: 9,  name: '栃木県', region: '関東', item: 'いちご', icon: '🍓', x: 15, y: 8, w: 1, h: 1 },
-            { id: 10, name: '群馬県', region: '関東', item: 'キャベツ', icon: '🥬', x: 14, y: 8, w: 1, h: 1 },
-            { id: 11, name: '埼玉県', region: '関東', item: '草加せんべい', icon: '🍘', x: 14, y: 9, w: 2, h: 1 },
-            { id: 12, name: '千葉県', region: '関東', item: '落花生', icon: '🥜', x: 16, y: 9, w: 1, h: 2 },
-            { id: 13, name: '東京都', region: '関東', item: '東京バナナ', icon: '🍌', x: 14, y: 10, w: 2, h: 1 },
-            { id: 14, name: '神奈川県', region: '関東', item: 'しゅうまい', icon: '🥟', x: 14, y: 11, w: 2, h: 1 },
-            // 中部
-            { id: 15, name: '新潟県', region: '中部', item: 'お米', icon: '🌾', x: 13, y: 7, w: 2, h: 1 },
-            { id: 16, name: '富山県', region: '中部', item: 'ほたるいか', icon: '🦑', x: 12, y: 7, w: 1, h: 1 },
-            { id: 17, name: '石川県', region: '中部', item: '金箔ソフト', icon: '🍦', x: 11, y: 7, w: 1, h: 1 },
-            { id: 18, name: '福井県', region: '中部', item: '越前ガニ', icon: '🦀', x: 10, y: 8, w: 1, h: 1 },
-            { id: 19, name: '山梨県', region: '中部', item: 'ぶどう', icon: '🍇', x: 13, y: 10, w: 1, h: 1 },
-            { id: 20, name: '長野県', region: '中部', item: 'りんご・そば', icon: '🥗', x: 13, y: 8, w: 1, h: 2 },
-            { id: 21, name: '岐阜県', region: '中部', item: '飛騨牛', icon: '🐂', x: 11, y: 8, w: 2, h: 1 },
-            { id: 22, name: '静岡県', region: '中部', item: 'お茶', icon: '🍵', x: 12, y: 10, w: 1, h: 2 },
-            { id: 23, name: '愛知県', region: '中部', item: 'えびフライ', icon: '🍤', x: 11, y: 9, w: 2, h: 1 },
-            // 近畿
-            { id: 24, name: '三重県', region: '近畿', item: '伊勢えび・真珠', icon: '🦪', x: 10, y: 10, w: 2, h: 1 },
-            { id: 25, name: '滋賀県', region: '近畿', item: 'ふなずし', icon: '🍣', x: 10, y: 9, w: 1, h: 1 },
-            { id: 26, name: '京都府', region: '近畿', item: 'だんご', icon: '🍡', x: 9, y: 8, w: 1, h: 2 },
-            { id: 27, name: '大阪府', region: '近畿', item: 'たこ焼き', icon: '🐙', x: 9, y: 10, w: 1, h: 1 },
-            { id: 28, name: '兵庫県', region: '近畿', item: '神戸牛', icon: '🐄', x: 8, y: 8, w: 1, h: 2 },
-            { id: 29, name: '奈良県', region: '近畿', item: '柿の葉ずし', icon: '🍣', x: 10, y: 11, w: 1, h: 1 },
-            { id: 30, name: '和歌山県', region: '近畿', item: '梅・花', icon: '🌺', x: 9, y: 11, w: 1, h: 1 },
-            // 中国・四国
-            { id: 31, name: '鳥取県', region: '中国', item: '二十世紀なし', icon: '🍐', x: 7, y: 8, w: 1, h: 1 },
-            { id: 32, name: '島根県', region: '中国', item: '出雲そば', icon: '🍜', x: 6, y: 8, w: 1, h: 1 },
-            { id: 33, name: '岡山県', region: '中国', item: 'きびだんご', icon: '🍡', x: 7, y: 9, w: 1, h: 1 },
-            { id: 34, name: '広島県', region: '中国', item: 'もみじまんじゅう', icon: '🍁', x: 6, y: 9, w: 1, h: 1 },
-            { id: 35, name: '山口県', region: '中国', item: 'ふぐ', icon: '🐡', x: 5, y: 9, w: 1, h: 1 },
-            { id: 36, name: '徳島県', region: '四国', item: 'すだち', icon: '🍋', x: 7, y: 11, w: 1, h: 1 },
-            { id: 37, name: '香川県', region: '四国', item: '讃岐うどん', icon: '🍜', x: 7, y: 10, w: 1, h: 1 },
-            { id: 38, name: '愛媛県', region: '四国', item: 'みかん', icon: '🍊', x: 6, y: 10, w: 1, h: 1 },
-            { id: 39, name: '高知県', region: '四国', item: 'かつお', icon: '🐟', x: 6, y: 11, w: 1, h: 1 },
-            // 九州・沖縄
-            { id: 40, name: '福岡県', region: '九州', item: '明太子', icon: '🌶️', x: 3, y: 9, w: 2, h: 1 },
-            { id: 41, name: '佐賀県', region: '九州', item: '有田焼', icon: '🏺', x: 2, y: 9, w: 1, h: 1 },
-            { id: 42, name: '長崎県', region: '九州', item: 'カステラ', icon: '🍰', x: 2, y: 10, w: 1, h: 1 },
-            { id: 43, name: '熊本県', region: '九州', item: 'すいか', icon: '🍉', x: 3, y: 10, w: 1, h: 1 },
-            { id: 44, name: '大分県', region: '九州', item: 'かぼす', icon: '🍋', x: 4, y: 10, w: 1, h: 1 },
-            { id: 45, name: '宮崎県', region: '九州', item: 'マンゴー', icon: '🥭', x: 4, y: 11, w: 1, h: 1 },
-            { id: 46, name: '鹿児島県', region: '九州', item: '黒豚', icon: '🐷', x: 3, y: 11, w: 1, h: 1 },
-            { id: 47, name: '沖縄県', region: '沖縄', item: 'シーサー', icon: '🦁', x: 1, y: 2, w: 2, h: 2 }
+            // 北海道（日本最大：30マス）
+            { id: 1, name: '北海道', region: '北海道', item: 'メロン', icon: '🍈', x: 20, y: 1, w: 6, h: 5 },
+
+            // 東北（実際の面積比：岩手・福島を大きく、秋田・青森を中くらい、山形・宮城をコンパクトに）
+            { id: 2, name: '青森県', region: '東北', item: 'りんご', icon: '🍎', x: 21, y: 7, w: 3, h: 2 },
+            { id: 5, name: '秋田県', region: '東北', item: 'きりたんぽ', icon: '🍲', x: 20, y: 9, w: 2, h: 2 },
+            { id: 3, name: '岩手県', region: '東北', item: '南部鉄器', icon: '🫖', x: 22, y: 9, w: 2, h: 2 },
+            { id: 6, name: '山形県', region: '東北', item: 'さくらんぼ', icon: '🍒', x: 20, y: 11, w: 2, h: 1 },
+            { id: 4, name: '宮城県', region: '東北', item: '牛タン', icon: '🥩', x: 22, y: 11, w: 2, h: 1 },
+            { id: 7, name: '福島県', region: '東北', item: 'もも', icon: '🍑', x: 20, y: 12, w: 4, h: 2 },
+
+            // 関東（東京・神奈川はコンパクト、茨城・栃木・群馬・千葉を広め）
+            { id: 10, name: '群馬県', region: '関東', item: 'キャベツ', icon: '🥬', x: 19, y: 14, w: 2, h: 2 },
+            { id: 9, name: '栃木県', region: '関東', item: 'いちご', icon: '🍓', x: 21, y: 14, w: 2, h: 2 },
+            { id: 8, name: '茨城県', region: '関東', item: '納豆', icon: '🫘', x: 23, y: 14, w: 1, h: 2 },
+            { id: 11, name: '埼玉県', region: '関東', item: 'ねぎ', icon: '🧅', x: 21, y: 16, w: 2, h: 1 },
+            { id: 13, name: '東京都', region: '関東', item: '江戸切子', icon: '🥃', x: 21, y: 17, w: 2, h: 1 },
+            { id: 12, name: '千葉県', region: '関東', item: '落花生', icon: '🥜', x: 23, y: 16, w: 1, h: 3 },
+            { id: 14, name: '神奈川県', region: '関東', item: '中華まん', icon: '🥟', x: 21, y: 18, w: 2, h: 1 },
+
+            // 中部（新潟・長野・岐阜・静岡を大きく・重なりゼロ）
+            { id: 15, name: '新潟県', region: '中部', item: 'コシヒカリ', icon: '🍚', x: 18, y: 11, w: 2, h: 3 },
+            { id: 17, name: '石川県', region: '中部', item: '輪島塗', icon: '🥣', x: 14, y: 11, w: 2, h: 2 },
+            { id: 16, name: '富山県', region: '中部', item: 'ホタルイカ', icon: '🦑', x: 16, y: 13, w: 2, h: 1 },
+            { id: 18, name: '福井県', region: '中部', item: '越前ガニ', icon: '🦀', x: 13, y: 13, w: 2, h: 1 },
+            { id: 20, name: '長野県', region: '中部', item: 'そば', icon: '🍜', x: 17, y: 14, w: 2, h: 3 },
+            { id: 21, name: '岐阜県', region: '中部', item: '飛騨牛', icon: '🥩', x: 15, y: 14, w: 2, h: 3 },
+            { id: 19, name: '山梨県', region: '中部', item: 'ぶどう', icon: '🍇', x: 19, y: 16, w: 2, h: 1 },
+            { id: 22, name: '静岡県', region: '中部', item: 'お茶', icon: '🍵', x: 18, y: 17, w: 2, h: 2 },
+            { id: 23, name: '愛知県', region: '中部', item: '自動車', icon: '🚗', x: 16, y: 17, w: 2, h: 2 },
+
+            // 近畿（兵庫・三重・和歌山を広め、大阪を最小級に・重なりゼロ）
+            { id: 25, name: '滋賀県', region: '近畿', item: '琵琶湖', icon: '🏞️', x: 14, y: 14, w: 1, h: 2 },
+            { id: 24, name: '三重県', region: '近畿', item: '伊勢えび', icon: '🦞', x: 14, y: 16, w: 1, h: 2 },
+            { id: 26, name: '京都府', region: '近畿', item: '西陣織', icon: '👘', x: 12, y: 14, w: 2, h: 1 },
+            { id: 27, name: '大阪府', region: '近畿', item: 'たこ焼き', icon: '🐙', x: 12, y: 15, w: 1, h: 1 },
+            { id: 29, name: '奈良県', region: '近畿', item: 'シカ', icon: '🦌', x: 13, y: 15, w: 1, h: 2 },
+            { id: 28, name: '兵庫県', region: '近畿', item: '神戸ビーフ', icon: '🍖', x: 10, y: 15, w: 2, h: 2 },
+            { id: 30, name: '和歌山県', region: '近畿', item: 'みかん', icon: '🍊', x: 12, y: 16, w: 1, h: 2 },
+
+            // 中国（重なりゼロ）
+            { id: 31, name: '鳥取県', region: '中国', item: 'なし', icon: '🍐', x: 8, y: 15, w: 2, h: 1 },
+            { id: 32, name: '島根県', region: '中国', item: 'しじみ', icon: '🐚', x: 6, y: 15, w: 2, h: 1 },
+            { id: 33, name: '岡山県', region: '中国', item: 'きびだんご', icon: '🍡', x: 8, y: 16, w: 2, h: 1 },
+            { id: 34, name: '広島県', region: '中国', item: 'かき', icon: '🦪', x: 6, y: 16, w: 2, h: 1 },
+            { id: 35, name: '山口県', region: '中国', item: 'ふぐ', icon: '🐡', x: 4, y: 15, w: 2, h: 2 },
+
+            // 四国（香川を最小1マス、高知を広く）
+            { id: 37, name: '香川県', region: '四国', item: 'うどん', icon: '🍜', x: 8, y: 18, w: 1, h: 1 },
+            { id: 36, name: '徳島県', region: '四国', item: 'すだち', icon: '🍋', x: 9, y: 18, w: 2, h: 1 },
+            { id: 38, name: '愛媛県', region: '四国', item: 'みかん', icon: '🍊', x: 6, y: 18, w: 2, h: 1 },
+            { id: 39, name: '高知県', region: '四国', item: 'かつお', icon: '🐟', x: 6, y: 19, w: 3, h: 1 },
+
+            // 九州（山口県と重ならないよう整理）
+            { id: 40, name: '福岡県', region: '九州', item: 'めんたいこ', icon: '🌶️', x: 3, y: 17, w: 2, h: 1 },
+            { id: 41, name: '佐賀県', region: '九州', item: '有田焼', icon: '🏺', x: 2, y: 17, w: 1, h: 1 },
+            { id: 42, name: '長崎県', region: '九州', item: 'カステラ', icon: '🍰', x: 2, y: 18, w: 1, h: 2 },
+            { id: 44, name: '大分県', region: '九州', item: '温泉', icon: '♨️', x: 4, y: 18, w: 1, h: 2 },
+            { id: 43, name: '熊本県', region: '九州', item: 'すいか', icon: '🍉', x: 3, y: 18, w: 1, h: 2 },
+            { id: 45, name: '宮崎県', region: '九州', item: 'マンゴー', icon: '🥭', x: 4, y: 20, w: 1, h: 2 },
+            { id: 46, name: '鹿児島県', region: '九州', item: 'さつまいも', icon: '🍠', x: 2, y: 20, w: 2, h: 3 },
+
+            // 沖縄（左上枠内にコンパクト配置）
+            { id: 47, name: '沖縄県', region: '沖縄', item: 'さとうきび', icon: '🌺', x: 2, y: 3, w: 2, h: 1 }
         ];
 
         // ============================================================
-        // 3. 共通メッセージ・スタート関数
-        // ============================================================
-        function startGame() {
-            renderMap();
-            showScreen('screen-map');
-        }
-
-        function alertMsg(text) {
-            const existing = document.getElementById('dq-toast');
-            if (existing) existing.remove();
-            const el = document.createElement('div');
-            el.id = 'dq-toast';
-            el.className = 'fixed bottom-6 left-1/2 -translate-x-1/2 dq-window px-5 py-3 text-sm font-rpg text-yellow-300 z-50';
-            el.textContent = text;
-            document.body.appendChild(el);
-            setTimeout(() => el.remove(), 2500);
-        }
-
-        // ============================================================
-        // 4. クイズ問題データ（添付教科書ワーク Social5.pdf に完全準拠）
+        // 2. 全268問マスターデータ（知識218問＋思考力50問）
         // ============================================================
         const QUIZ_DATA = [
-            // 単元1: わたしたちの国土
-            { id: 'u1-1', unit: UNITS[0], level: 'easy',
-              q: '世界には、ユーラシア大陸やアフリカ大陸など、全部でいくつの大陸と海洋がありますか。',
-              choices: ['6つの大陸と3つの海洋', '5つの大陸と4つの海洋', '7つの大陸と2つの海洋', '4つの大陸と5つの海洋'], ans: 0,
-              exp: '世界には6つの大陸（ユーラシア・アフリカ・北アメリカ・南アメリカ・オーストラリア・南極）と3つの海洋（太平洋・大西洋・インド洋）があります。' },
-            { id: 'u1-2', unit: UNITS[0], level: 'easy',
-              q: '地球儀で「経度」を表すたての線（経線）について、0度の基準となるのはどこを通る線ですか。',
-              choices: ['赤道', 'イギリスの旧グリニッジ天文台', '日本の兵庫県明石市', '北極点'], ans: 1,
-              exp: '経度はイギリスの旧グリニッジ天文台を通る線を0度として、東経・西経それぞれ180度まで分けます。' },
-            { id: 'u1-3', unit: UNITS[0], level: 'easy',
-              q: '地球儀で、赤道を0度として北緯・南緯それぞれ90度まで分ける横の線を何といいますか。',
-              choices: ['経線', '緯線', '子午線', '等高線'], ans: 1,
-              exp: '赤道を0度とした横の線が緯線です。北極は北緯90度、南極は南緯90度です。' },
-            { id: 'u1-4', unit: UNITS[0], level: 'easy',
-              q: 'ユーラシア大陸の東、太平洋の西に位置する日本の国土は、約何万k㎡の面積ですか。',
-              choices: ['約18万k㎡', '約38万k㎡', '約68万k㎡', '約98万k㎡'], ans: 1,
-              exp: '日本の国土（領土）の面積は約38万k㎡です。領海は約43万k㎡あり、あわせて多くの島からなる島国です。' },
-            { id: 'u1-5', unit: UNITS[0], level: 'easy',
-              q: '日本の最も「東のはし」にある島はどこですか。',
-              choices: ['南鳥島（東京都）', '与那国島（沖縄県）', '択捉島（北海道）', '沖ノ鳥島（東京都）'], ans: 0,
-              exp: '東のはしは南鳥島、西のはしは与那国島、南のはしは沖ノ鳥島、北のはしは択捉島です。一般の住民がくらしているのは与那国島だけです。' },
-            { id: 'u1-6', unit: UNITS[0], level: 'easy',
-              q: '日本の最も「南のはし」にあり、まわりをコンクリートブロックで囲んでしずまないようにしている島はどこですか。',
-              choices: ['南鳥島', '沖ノ鳥島', '与那国島', '択捉島'], ans: 1,
-              exp: '沖ノ鳥島（東京都）は日本最南端の島で、排他的経済水域を守るため護岸工事が行われています。' },
-            { id: 'u1-7', unit: UNITS[0], level: 'normal',
-              q: '海岸から12海里（約22km）までの海を「領海」といいますが、沿岸から200海里（約370km）までの、天然資源開発などの権利が認められた水域を何といいますか。',
-              choices: ['排他的経済水域', '領空', '大陸だな', '公海'], ans: 0,
-              exp: '沿岸から200海里までの水域は「排他的経済水域（200海里水域）」と呼ばれ、魚をとったり資源を開発したりする権利が認められています。' },
-            { id: 'u1-8', unit: UNITS[0], level: 'normal',
-              q: '日本固有の領土である「北方領土」にふくまれる4つの島は、択捉島・国後島・色丹島と、あと1つは何ですか。',
-              choices: ['歯舞群島', '尖閣諸島', '竹島', '与那国島'], ans: 0,
-              exp: '歯舞群島・色丹島・国後島・択捉島の4島を北方領土といいます。現在はロシア連邦に占領されています。' },
-            { id: 'u1-9', unit: UNITS[0], level: 'normal',
-              q: '日本の国土の約4分の3（約75％）をしめている地形は何ですか。',
-              choices: ['平野', '山地', '盆地', '台地'], ans: 1,
-              exp: '日本は中央に高い山脈がせぼねのように連なり、国土の約4分の3が山地です。' },
-            { id: 'u1-10', unit: UNITS[0], level: 'normal',
-              q: '外国の川とくらべたときの、日本の川の特色として正しいものはどれですか。',
-              choices: ['長さが短く、流れが急である', '長さが長く、流れがゆるやかである', '長さが短く、流れがゆるやかである', '長さが長く、流れが急である'], ans: 0,
-              exp: '日本は山がちで海までの距離が短いため、外国の川にくらべて長さが短く、流れが急です。' },
-            { id: 'u1-11', unit: UNITS[0], level: 'easy',
-              q: '日本で最も長い川（全長367km）はどれですか。',
-              choices: ['利根川', '信濃川', '石狩川', '木曽川'], ans: 1,
-              exp: '信濃川は日本一長い川（367km）です。利根川は322km、木曽川は227kmです。' },
-            { id: 'u1-12', unit: UNITS[0], level: 'easy',
-              q: '日本で最も面積が大きい湖（669.3k㎡）はどこですか。',
-              choices: ['霞ヶ浦（茨城県）', '琵琶湖（滋賀県）', 'サロマ湖（北海道）', '猪苗代湖（福島県）'], ans: 1,
-              exp: '滋賀県にある琵琶湖が日本最大の湖です。2位は茨城県の霞ヶ浦（168.2k㎡）です。' },
-            { id: 'u1-13', unit: UNITS[0], level: 'normal',
-              q: '岐阜県海津市などの、木曽川・長良川・揖斐川の3つの川にはさまれた、堤防に囲まれた低い土地を何といいますか。',
-              choices: ['輪中（わじゅう）', '盆地', '高原', '台地'], ans: 0,
-              exp: '堤防に囲まれた土地が「輪中」です。水害からくらしを守るため、石垣の上に「水屋」を建てたり、大型の排水機場をつくったりしました。' },
-            { id: 'u1-14', unit: UNITS[0], level: 'hard',
-              q: '明治時代に、木曽三川の流れを分ける大規模な治水工事を行ったオランダの技師はだれですか。',
-              choices: ['ヨハネス・デレーケ', 'クラーク博士', 'シーボルト', 'ヘボン'], ans: 0,
-              exp: '江戸時代には薩摩（鹿児島県）の武士が千本松原をつくり、明治時代にはオランダ技師のデレーケが治水工事を行いました。' },
-            { id: 'u1-15', unit: UNITS[0], level: 'normal',
-              q: '群馬県嬬恋村のように、夏がすずしい高い土地の気候を生かして、ふつうよりも収穫時期をおそくする野菜のさいばい方法を何といいますか。',
-              choices: ['促成さいばい', '抑制さいばい', '二毛作', '輪作'], ans: 1,
-              exp: '出荷時期をおそくする工夫が「抑制さいばい」です。嬬恋村では夏秋キャベツを7〜10月に多く出荷します。' },
-            { id: 'u1-16', unit: UNITS[0], level: 'normal',
-              q: '冬に日本海側で大雪がふる主な理由は何ですか。',
-              choices: ['冬の北西の季節風が日本海で水蒸気を含み山脈に当たるため', '夏の南東の季節風が吹くため', '台風が冬に多く通過するため', '海からかわいた風がふくため'], ans: 0,
-              exp: '冬に吹く北西の季節風が日本海を通って水蒸気をふくみ、中央の山脈にぶつかるため、日本海側で大雪がふります。' },
-            { id: 'u1-17', unit: UNITS[0], level: 'easy',
-              q: '沖縄県の伝統的な家のくふうで、台風の強い風から家を守るために行われていることはどれですか。',
-              choices: ['屋根がわらをしっくいで固める', '二重まどにする', 'かべやゆかに断熱材を多く入れる', '屋根の中央を低くする'], ans: 0,
-              exp: '沖縄では強い風にそなえ、屋根がわらをしっくいで固めたり、さんごの石垣や防風林（フクギ）をつくったりしています。' },
-            { id: 'u1-18', unit: UNITS[0], level: 'normal',
-              q: '沖縄県で最も生産が多く、台風に強い品種を植えたり、くきを束ねたりして育てられる農作物はどれですか。',
-              choices: ['さとうきび', 'キャベツ', 'じゃがいも', 'りんご'], ans: 0,
-              exp: 'さとうきびは日差しに強く、気温や湿度の高い気候に合っているため、沖縄県で最も多く作られています。' },
-            { id: 'u1-19', unit: UNITS[0], level: 'normal',
-              q: '北海道の十勝地方で、じゃがいも・あずき・小麦・スイートコーン・てんさいを毎年同じ畑で順番につくる「輪作」を行う理由はどれですか。',
-              choices: ['作物の病気を防ぐため', '夏でもすずしくするため', '雪が落ちないようにするため', '農地が足りないため'], ans: 0,
-              exp: '毎年同じ作物をつくると病気が発生しやすくなるため、十勝地方では順番に変えて育てる輪作を行います。' },
-            { id: 'u1-20', unit: UNITS[0], level: 'normal',
-              q: '北海道の先住民族であるアイヌの人々が、木や草でつくった伝統的な家を何といいますか。',
-              choices: ['チセ', 'アットウシ', 'ウポポイ', '水屋'], ans: 0,
-              exp: 'アイヌの人々の伝統的な家は「チセ」といいます。アットウシは着物、ウポポイは民族共生象徴空間の愛称です。' },
-            { id: 'u1-21', unit: UNITS[0], level: 'normal',
-              q: '秋田県横手市のように雪の多い地域で、道路からすてた雪を川まで流すために市街地に整備された施設を何といいますか。',
-              choices: ['流雪こう', '排水機場', 'パイプライン', '貯水タンク'], ans: 0,
-              exp: '横手市では「流雪こう」を整備して雪を川へ流したり、2月に伝統行事の「かまくら」を行ったりしています。' },
-            { id: 'u1-22', unit: UNITS[0], level: 'normal',
-              q: '6月中ごろから7月にかけて、雨がふり続く現象を何といいますか。',
-              choices: ['つゆ', '台風', '季節風', '赤潮'], ans: 0,
-              exp: '日本の気候の特色として、四季の変化があり、つゆと台風の時期に雨が多いことがあげられます。' },
-            { id: 'u1-23', unit: UNITS[0], level: 'normal',
-              q: '日本の6つの気候のうち、1年を通して降水量が少ない気候はどれですか。',
-              choices: ['瀬戸内の気候と中央高地の気候', '南西諸島の気候', '日本海側の気候', '太平洋側の気候'], ans: 0,
-              exp: 'まわりに山地がある瀬戸内や中央高地は、季節風がさえぎられるため1年を通して降水量が少ないのが特色です。' },
-            { id: 'u1-24', unit: UNITS[0], level: 'easy',
-              q: '長野県飯田市上村下栗地区のような急な斜面にある土地で、多くさいばいされている農作物はどれですか。',
-              choices: ['いもやそば', 'さとうきび', 'パイナップル', 'みかん'], ans: 0,
-              exp: '下栗地区は水はけがよく日照時間が長いため、特産の下栗いもやそばのさいばいがさかんです。' },
+            // 単元1：わたしたちの国土（1〜93）
+            { id: 1, unit: '単元1：国土', q: '世界にはいくつの大陸がありますか。', choices: ['6つ', '5つ', '4つ', '7つ'], ans: 0, exp: 'ユーラシア・アフリカ・北アメリカ・南アメリカ・オーストラリア・南極の6つです。' },
+            { id: 2, unit: '単元1：国土', q: '世界にはいくつの大きな海洋がありますか。', choices: ['2つ', '3つ', '4つ', '5つ'], ans: 1, exp: '太平洋・大西洋・インド洋の3つの大きな海洋があります。' },
+            { id: 3, unit: '単元1：国土', q: '世界で最も面積が大きい大陸は何ですか。', choices: ['アフリカ大陸', '北アメリカ大陸', 'ユーラシア大陸', '南極大陸'], ans: 2, exp: 'ユーラシア大陸は世界最大の大陸です。' },
+            { id: 4, unit: '単元1：国土', q: '地球上の陸地と海では、どちらの面積が広いですか。', choices: ['陸地', '海', '同じ広さ', '季節による'], ans: 1, exp: '地球の表面は約7割が海、約3割が陸地です。' },
+            { id: 5, unit: '単元1：国土', q: '日本の国土は、何大陸の東に位置していますか。', choices: ['アフリカ大陸', 'ユーラシア大陸', '南アメリカ大陸', 'オーストラリア大陸'], ans: 1, exp: '日本はユーラシア大陸の東の海上にあります。' },
+            { id: 6, unit: '単元1：国土', q: '日本の国土は、何洋の西に位置していますか。', choices: ['大西洋', 'インド洋', '太平洋', '北極海'], ans: 2, exp: '日本は世界最大の海である太平洋の西に位置しています。' },
+            { id: 7, unit: '単元1：国土', q: '地球の形を小さくしたもので、形や大きさ・方位やきょりを正しく表せるものは何ですか。', choices: ['世界地図', '地球儀', '白地図', '地形図'], ans: 1, exp: '地球儀は球体なので、ゆがみなく正しく表せます。' },
+            { id: 8, unit: '単元1：国土', q: 'イギリスの旧グリニッジ天文台を通る0度の線を基準に、経度を表すたての線を何といいますか。', choices: ['緯線', '赤道', '経線', '等高線'], ans: 2, exp: '本初子午線を0度として東経・西経で表すたての線を経線といいます。' },
+            { id: 9, unit: '単元1：国土', q: '赤道を0度として、緯度を表す横の線を何といいますか。', choices: ['経線', '緯線', '子午線', '等圧線'], ans: 1, exp: '赤道を0度として北緯・南緯で表す横の線を緯線といいます。' },
+            { id: 10, unit: '単元1：国土', q: '北緯90度にあたる地点はどこですか。', choices: ['赤道', '北極', '南極', '東京'], ans: 1, exp: '北緯90度は北極点です。' },
+            { id: 11, unit: '単元1：国土', q: '南緯90度にあたる地点はどこですか。', choices: ['北極', '南極', '赤道', 'シドニー'], ans: 1, exp: '南緯90度は南極点です。' },
+            { id: 12, unit: '単元1：国土', q: '日本の国土は、北半球と南半球のどちらにありますか。', choices: ['北半球', '南半球', '両方にある', '赤道上'], ans: 0, exp: '日本は赤道より北にあるため、北半球に属します。' },
+            { id: 13, unit: '単元1：国土', q: '日本の国土は、アメリカ合衆国と同じくらいの何にありますか。', choices: ['経度', '緯度', '標高', '面積'], ans: 1, exp: '日本とアメリカ合衆国はおよそ同じくらいの緯度（北緯）にあります。' },
+            { id: 14, unit: '単元1：国土', q: '日本の国土は、オーストラリアと同じくらいの何にありますか。', choices: ['緯度', '経度', '気温', '人口'], ans: 1, exp: '日本とオーストラリアはおよそ同じくらいの経度（東経）にあります。' },
+            { id: 15, unit: '単元1：国土', q: '日本から見てアメリカ合衆国はどの方位にありますか。', choices: ['北', '南', '東', '西'], ans: 2, exp: '太平洋をはさんで東の方位にあります。' },
+            { id: 16, unit: '単元1：国土', q: '日本の最も北にある島は何ですか。（北海道）', choices: ['択捉島', '与那国島', '沖ノ鳥島', '南鳥島'], ans: 0, exp: '日本最北端の島は択捉島です。' },
+            { id: 17, unit: '単元1：国土', q: '日本の最も東にある島は何ですか。（東京都）', choices: ['択捉島', '南鳥島', '沖ノ鳥島', '与那国島'], ans: 1, exp: '日本最東端の島は南鳥島です。' },
+            { id: 18, unit: '単元1：国土', q: '日本の領土のうち、最も東にある南鳥島は何県（都・府）に属していますか。', choices: ['北海道', '千葉県', '東京都', '沖縄県'], ans: 2, exp: '南鳥島（最東端）も沖ノ鳥島（最南端）も東京都に属します。' },
+            { id: 19, unit: '単元1：国土', q: '日本の最も南にある島は何ですか。（東京都）', choices: ['沖ノ鳥島', '南鳥島', '与那国島', '択捉島'], ans: 0, exp: '日本最南端の島は沖ノ鳥島です。' },
+            { id: 20, unit: '単元1：国土', q: '日本の最も西にある島は何ですか。（沖縄県）', choices: ['南鳥島', '択捉島', '沖ノ鳥島', '与那国島'], ans: 3, exp: '日本最西端の島は与那国島です。' },
+            { id: 21, unit: '単元1：国土', q: '日本の領土のうち、最も西にある与那国島は何県に属していますか。', choices: ['鹿児島県', '沖縄県', '長崎県', '東京都'], ans: 1, exp: '与那国島は沖縄県に属します。' },
+            { id: 22, unit: '単元1：国土', q: 'その国のもつ陸地と、陸地に囲まれた湖や川などを合わせて何といいますか。', choices: ['領海', '領空', '領土', '公海'], ans: 2, exp: '国の主権がおよぶ陸地の部分を領土といいます。' },
+            { id: 23, unit: '単元1：国土', q: '海岸から12海里までの海を何といいますか。', choices: ['領海', '領土', '排他的経済水域', '公海'], ans: 0, exp: '海岸線から12海里（約22km）までが領海です。' },
+            { id: 24, unit: '単元1：国土', q: '領土と領海の上空を何といいますか。', choices: ['宇宙空間', '領空', '成層圏', '公空'], ans: 1, exp: '領土と領海の上の空は領空とされます。' },
+            { id: 25, unit: '単元1：国土', q: '沿岸から200海里（約370km）までの、天然資源開発などの権利が認められる水域を何といいますか。', choices: ['領海', '公海', '排他的経済水域', '内海'], ans: 2, exp: '200海里水域とも呼ばれ、水産資源や鉱物資源の権利が認められています。' },
+            { id: 26, unit: '単元1：国土', q: '歯舞群島・色丹島・国後島・択捉島の4つの島をまとめて何といいますか。', choices: ['北方領土', '尖閣諸島', '小笠原諸島', '南西諸島'], ans: 0, exp: 'これら4島は北方領土と呼ばれます。' },
+            { id: 27, unit: '単元1：国土', q: '現在、北方領土を占領している国はどこですか。', choices: ['中国', '韓国', 'ロシア連邦', 'アメリカ合衆国'], ans: 2, exp: '北方領土は現在ロシア連邦によって占領されています。' },
+            { id: 28, unit: '単元1：国土', q: '現在、竹島を不法に占拠している国はどこですか。', choices: ['ロシア連邦', '大韓民国（韓国）', '中国', '台湾'], ans: 1, exp: '島根県の竹島は現在韓国によって不法に占拠されています。' },
+            { id: 29, unit: '単元1：国土', q: '現在、尖閣諸島の領有権を主張している国はどこですか。', choices: ['ロシア連邦', '中国', 'フィリピン', 'ベトナム'], ans: 1, exp: '沖縄県の尖閣諸島は、中国が領有権を主張しています。' },
+            { id: 30, unit: '単元1：国土', q: '日本は、北緯およそ何度から何度の間にありますか。', choices: ['北緯約20度から約46度', '北緯約0度から約20度', '北緯約50度から約70度', '南緯約20度から約46度'], ans: 0, exp: '日本は南北に細長く、北緯約20〜46度に位置します。' },
+            { id: 31, unit: '単元1：国土', q: '日本は、東経およそ何度から何度の間にありますか。', choices: ['東経約122度から約154度', '東経約0度から約30度', '東経約90度から約110度', '西経約122度から約154度'], ans: 0, exp: '日本の標準時（東経135度）を中心に東経約122〜154度です。' },
+            { id: 32, unit: '単元1：国土', q: '日本の国土にしめる山地のわりあいはおよそどれくらいですか。', choices: ['約4分の1', '約2分の1', '約4分の3', '約10分の9'], ans: 2, exp: '日本の国土の約4分の3は山地です。' },
+            { id: 33, unit: '単元1：国土', q: '地下の溶岩などが噴き出してできた山を何といいますか。', choices: ['山地', '火山', '丘陵', '台地'], ans: 1, exp: '富士山や阿蘇山、浅間山などが代表的な火山です。' },
+            { id: 34, unit: '単元1：国土', q: '福井県の若狭湾のような海岸には、どのような様子が見られますか。', choices: ['砂浜が続いている', '入り組んでいる', 'すべてが崖である', '平らな干潟である'], ans: 1, exp: 'リアス海岸など、複雑に入り組んだ海岸線が見られます。' },
+            { id: 35, unit: '単元1：国土', q: '千葉県の九十九里浜のような海岸には、どのような様子が見られますか。', choices: ['入り組んでいる', '砂浜が続いている', '流氷が着く', 'サンゴ礁である'], ans: 1, exp: '九十九里浜は長く続く砂浜の海岸です。' },
+            { id: 36, unit: '単元1：国土', q: '外国の川とくらべて、日本の川の長さや流れにはどのような特色がありますか。', choices: ['長くゆるやか', '短く流れが急', '短くゆるやか', '長く流れが急'], ans: 1, exp: '中央に高い山地があるため、海までのきょりが短く流れが急です。' },
+            { id: 37, unit: '単元1：国土', q: '日本で最も面積が大きい湖はどこですか。（滋賀県）', choices: ['霞ヶ浦', 'サロマ湖', '琵琶湖', '猪苗代湖'], ans: 2, exp: '滋賀県にある琵琶湖は日本最大の湖です。' },
+            { id: 38, unit: '単元1：国土', q: '日本で最も長い川（367km）は何ですか。', choices: ['利根川', '信濃川', '石狩川', '最上川'], ans: 1, exp: '信濃川（長野・新潟）が日本最長の川です。' },
+            { id: 39, unit: '単元1：国土', q: '日本で流域面積が最も大きい川は何ですか。', choices: ['信濃川', '利根川', '淀川', '木曽川'], ans: 1, exp: '関東平野を流れる利根川が流域面積日本一です。' },
+            { id: 40, unit: '単元1：国土', q: '北海道を流れる、日本で3番目に長い川は何ですか。', choices: ['十勝川', '石狩川', '天塩川', '釧路川'], ans: 1, exp: '石狩川は北海道を代表する川で、長さ全国3位です。' },
+            { id: 41, unit: '単元1：国土', q: '飛騨山脈・木曽山脈・赤石山脈の3つをまとめて何といいますか。', choices: ['奥羽山脈', '日本アルプス', '四国山地', '中国山地'], ans: 1, exp: '本州中央部の高い3つの山脈を日本アルプスといいます。' },
+            { id: 42, unit: '単元1：国土', q: '岐阜県海津市をはさんでいる大きな3つの川（木曽川・長良川・揖斐川）をまとめて何といいますか。', choices: ['日本三大急流', '木曽三川', '関東三川', '東北三川'], ans: 1, exp: '海津市は木曽三川にはさまれた低い土地にあります。' },
+            { id: 43, unit: '単元1：国土', q: '木曽川・長良川・揖斐川が合流する地域にある、輪中で有名な市はどこですか。', choices: ['豊田市', '海津市', '松本市', '浜松市'], ans: 1, exp: '岐阜県海津市は輪中のくらしで有名です。' },
+            { id: 44, unit: '単元1：国土', q: '岐阜県海津市のように、周囲を堤防に囲まれた低い土地を何といいますか。', choices: ['扇状地', '三角州', '輪中（わじゅう）', '盆地'], ans: 2, exp: '川の水害からくらしを守るため、集落や田畑を堤防で囲みました。' },
+            { id: 45, unit: '単元1：国土', q: '水害のときにひなん場所とするため、家よりも高く石垣を組んで建てた建物は何ですか。', choices: ['水屋（みずや）', '高床倉庫', '予冷庫', '排水機場'], ans: 0, exp: '水屋には食料や大切な道具をしまっておきました。' },
+            { id: 46, unit: '単元1：国土', q: '輪中の内側にたまった水を外に出すために設けられた大型の施設は何ですか。', choices: ['排水機場', 'ダム', '検疫所', '下水処理場'], ans: 0, exp: 'ポンプで強制的に水を川へくみ出す施設です。' },
+            { id: 47, unit: '単元1：国土', q: '川の流れや水路を改良して水害を防ぎ、水をくらしに役立てることを何といいますか。', choices: ['開拓', '治水', '植林', '転作'], ans: 1, exp: '治水工事により、水害の被害が大きく減りました。' },
+            { id: 48, unit: '単元1：国土', q: '江戸時代に千本松原をつくった武士たちは、今の何県の出身ですか。', choices: ['鹿児島県（薩摩）', '山口県（長州）', '高知県（土佐）', '愛知県（尾張）'], ans: 0, exp: '薩摩藩（今の鹿児島県）の武士たちが困難な工事を行いました。' },
+            { id: 49, unit: '単元1：国土', q: '明治時代に木曽三川の大規模な治水工事を行ったオランダの技師はだれですか。', choices: ['ヨハネス・デレーケ', 'ペリー', 'ザビエル', 'クラーク'], ans: 0, exp: 'デレーケは3つの川を分ける大規模な工事を指導しました。' },
+            { id: 50, unit: '単元1：国土', q: '揚水機場でくみ上げた水を、地下を通して必要なとき必要なだけ田畑に送るしくみを何といいますか。', choices: ['用水路', 'パイプライン', '流雪こう', '排水機場'], ans: 1, exp: '地下のパイプラインを使うことで効率よく水を届けます。' },
+            { id: 51, unit: '単元1：国土', q: '海津市で最も作付面積が大きい農産物は何ですか。', choices: ['キャベツ', 'みかん', '稲（米）', 'りんご'], ans: 2, exp: '低い土地と豊かな水を生かして米づくりがさかんです。' },
+            { id: 52, unit: '単元1：国土', q: '群馬県嬬恋村は、何という火山のふんかによる溶岩や火山灰が積もってできた高原にありますか。', choices: ['富士山', '浅間山', '阿蘇山', '桜島'], ans: 1, exp: '浅間山のふもとに嬬恋村が広がっています。' },
+            { id: 53, unit: '単元1：国土', q: '浅間山のふもとに広がり、夏キャベツの生産が全国で有名な村はどこですか。', choices: ['白川村', '嬬恋村', '川上村', '南阿蘇村'], ans: 1, exp: '群馬県嬬恋村は夏キャベツの一大産地です。' },
+            { id: 54, unit: '単元1：国土', q: '嬬恋村で夏のすずしい気候を生かして生産がさかんな野菜は何ですか。', choices: ['トマト', 'キャベツ', 'さとうきび', 'さつまいも'], ans: 1, exp: '涼しい高原の気候を生かしたキャベツ（高原野菜）が有名です。' },
+            { id: 55, unit: '単元1：国土', q: 'ふつうよりも収穫時期を早めるさいばい方法を何といいますか。', choices: ['抑制さいばい', '促成さいばい', '輪作', '二毛作'], ans: 1, exp: 'あたたかい地域などで時期を早めるのが促成さいばいです。' },
+            { id: 56, unit: '単元1：国土', q: 'ふつうよりも収穫時期をおそくするさいばい方法を何といいますか。', choices: ['促成さいばい', '抑制さいばい', '近郊農業', '二期作'], ans: 1, exp: 'すずしい高原などで夏に出荷するのが抑制さいばいです。' },
+            { id: 57, unit: '単元1：国土', q: 'キャベツの収穫後、新鮮さを保つために一度冷やす倉庫を何といいますか。', choices: ['予冷庫', 'カントリーエレベーター', '倉庫', '冷蔵トラック'], ans: 0, exp: '予冷庫でキャベツの熱をとってから出荷します。' },
+            { id: 58, unit: '単元1：国土', q: '新鮮な高原野菜を冷やしたまま全国へ運ぶトラックを何といいますか。', choices: ['キャリアカー', '低温輸送車', 'ダンプカー', 'タンクローリー'], ans: 1, exp: '予冷庫と低温輸送車により鮮度を保って運べます。' },
+            { id: 59, unit: '単元1：国土', q: '嬬恋村の観光業で、夏の涼しさを生かしたものは何ですか。', choices: ['海水浴', 'スキー', 'スポーツ合宿・別荘', '流氷観光'], ans: 2, exp: '夏でも涼しいため、避暑地やスポーツ合宿として人気です。' },
+            { id: 60, unit: '単元1：国土', q: '嬬恋村の観光業で、冬の寒さを生かしたものは何ですか。', choices: ['海水浴', 'スキー・スノーボード・スケート', '茶つみ', 'みかんがり'], ans: 1, exp: '冬の寒さと雪を生かしたウィンタースポーツがさかんです。' },
+            { id: 61, unit: '単元1：国土', q: '地域の天気、気温、風などの長い年月の平均的な状態を何といいますか。', choices: ['天気', '季節', '気候', '気象'], ans: 2, exp: '長い年月の平均的な天気の状態を気候といいます。' },
+            { id: 62, unit: '単元1：国土', q: '6月中ごろから7月にかけて雨の日が続く現象を何といいますか。', choices: ['台風', 'つゆ（梅雨）', 'フェーン現象', 'やませ'], ans: 1, exp: '北海道をのぞく日本の多くの地域で梅雨が見られます。' },
+            { id: 63, unit: '単元1：国土', q: '夏と冬でふく方向が変わる、日本の気候に大きな影響を与える風を何といいますか。', choices: ['季節風', '偏西風', '貿易風', '海風'], ans: 0, exp: '季節風は夏と冬で向きが反対になります。' },
+            { id: 64, unit: '単元1：国土', q: '日本の夏に、太平洋側からふいてくる季節風の方位はどこですか。', choices: ['北西', '南東', '北東', '南西'], ans: 1, exp: '夏はあたたかく湿った南東の季節風がふきます。' },
+            { id: 65, unit: '単元1：国土', q: '日本の冬に、日本海側からふいてくる季節風の方位はどこですか。', choices: ['南東', '北西', '南西', '北東'], ans: 1, exp: '冬は冷たい北西の季節風がふき、日本海側に雪を降らせます。' },
+            { id: 66, unit: '単元1：国土', q: '日本の6つの気候区分は、北海道・日本海側・太平洋側・中央高地・南西諸島と、あと1つは何ですか。', choices: ['瀬戸内の気候', '沖縄の気候', '九州の気候', '東北の気候'], ans: 0, exp: '瀬戸内の気候は一年を通して雨が少ないのが特徴です。' },
+            { id: 67, unit: '単元1：国土', q: '沖縄県の伝統的な家で、屋根がわらをしっくいで固める理由は何ですか。', choices: ['強い風（台風）から家を守るため', '雪を落とすため', '水をためるため', '部屋を暖めるため'], ans: 0, exp: '台風でかわらが飛ばないようにしっくいで固めます。' },
+            { id: 68, unit: '単元1：国土', q: '沖縄県の伝統的な家で、戸を広くとる理由は何ですか。', choices: ['暑さや湿気をしのぐため', '寒さを防ぐため', '雪を避けるため', '台風を呼ぶため'], ans: 0, exp: '風通しをよくして暑さや湿気をやわらげます。' },
+            { id: 69, unit: '単元1：国土', q: '沖縄県の伝統的な家で、屋根の上に貯水タンクを置く理由は何ですか。', choices: ['水不足に備えるため', '重しにするため', '雪をとかすため', '太陽をさえぎるため'], ans: 0, exp: '川が少なく断水しやすかったため、貯水タンクで備えました。' },
+            { id: 70, unit: '単元1：国土', q: '沖縄県で最も生産が多く、砂糖の原料となる農作物は何ですか。', choices: ['てんさい', 'さとうきび', 'とうもろこし', 'じゃがいも'], ans: 1, exp: '沖縄のあたたかい気候を生かしたさとうきびが有名です。' },
+            { id: 71, unit: '単元1：国土', q: 'ビニールハウスの中を夜に電灯で照らし、開花時期をずらしてさいばいするきくを何といいますか。', choices: ['電照ぎく', '太陽ぎく', '光ぎく', 'ハウスぎく'], ans: 0, exp: '夜に光を当てて開花時期をずらす「電照ぎく」の栽培がさかんです。' },
+            { id: 72, unit: '単元1：国土', q: '約150年前まで沖縄県にあった琉球王国の城で、世界文化遺産に登録されているものは何ですか。', choices: ['首里城', '姫路城', '大阪城', '熊本城'], ans: 0, exp: '首里城は琉球王国の政治・文化の中心でした。' },
+            { id: 73, unit: '単元1：国土', q: '世界文化遺産に登録されている「首里城」がある都道府県はどこですか。', choices: ['鹿児島県', '沖縄県', '長崎県', '宮崎県'], ans: 1, exp: '沖縄県那覇市にあります。' },
+            { id: 74, unit: '単元1：国土', q: '北海道の家で、屋根の中央を低くする（無落雪屋根にする）理由は何ですか。', choices: ['雪が下に落ちないようにするため', '雨を集めるため', '風を通すため', '日当たりをよくするため'], ans: 0, exp: '落雪による事故や雪かきの負担を減らす工夫です。' },
+            { id: 75, unit: '単元1：国土', q: '北海道の家で、二重まどにする理由は何ですか。', choices: ['あたためた室内の温度をにがさないため', '外の音を聞くため', '風通しをよくするため', '台風に耐えるため'], ans: 0, exp: '断熱性を高めて冬の寒さをしのぎます。' },
+            { id: 76, unit: '単元1：国土', q: '北海道の家で、家の外に大きな灯油タンクを置く理由は何ですか。', choices: ['だんぼうにたくさん使うため', '料理に使うため', '車を洗うため', '庭にまくため'], ans: 0, exp: '冬は長期間だんぼうを使うため、大きなタンクが必要です。' },
+            { id: 77, unit: '単元1：国土', q: '雪が落ちないように工夫された屋根や、二重まどが見られるのは主にどこの地方の家ですか。', choices: ['沖縄県', '北海道（雪国）', '高知県', '福岡県'], ans: 1, exp: '冬の寒さと雪がきびしい北海道などの工夫です。' },
+            { id: 78, unit: '単元1：国土', q: '北海道の十勝地方で、作物の病気を防ぐために毎年畑に植える作物をかえる農業の方法を何といいますか。', choices: ['二毛作', '輪作（りんさく）', '転作', '促成さいばい'], ans: 1, exp: '連作障害（病気や栄養のかたより）を防ぐために行います。' },
+            { id: 79, unit: '単元1：国土', q: '北海道の東側でさかんな、乳牛を育てて生乳やチーズ・バターをつくる農業を何といいますか。', choices: ['稲作', '酪農（らくのう）', '畑作', '果樹栽培'], ans: 1, exp: '根釧台地などで酪農がさかんです。' },
+            { id: 80, unit: '単元1：国土', q: '北海道にもともとくらしていた先住民族はだれですか。', choices: ['アイヌの人々', '琉球の人々', '大和の人々', '弥生の人々'], ans: 0, exp: 'アイヌの人々は自然とともに独自の文化を育みました。' },
+            { id: 81, unit: '単元1：国土', q: 'アイヌの人々が木や草でつくった伝統的な家を何といいますか。', choices: ['チセ', '水屋', '高床住居', 'たて穴住居'], ans: 0, exp: 'チセは木や草でつくられたアイヌの伝統的な家です。' },
+            { id: 82, unit: '単元1：国土', q: '長野県飯田市上村下栗地区で多くさいばいされている、名物の農作物は何ですか。', choices: ['下栗いも', 'さとうきび', 'みかん', 'りんご'], ans: 0, exp: '急な斜面を生かした下栗いもなどが有名です。' },
+            { id: 83, unit: '単元1：国土', q: '秋田県横手市で、市街地に整備して、すてた雪を川まで流す施設を何といいますか。', choices: ['流雪こう', '排水機場', 'パイプライン', '予冷庫'], ans: 0, exp: '流雪こうは冬に雪を効率よく処理する施設です。' },
+            { id: 84, unit: '単元1：思考力', q: '日本の川は、外国の川とくらべて「長さが短く、流れが急」であるのはなぜですか。', choices: ['国土が南北に細長く、中央に高い山地があるから', '一年中雨がまったく降らないから', '平野がとても広くてたいらだから', '火山がまったくないから'], ans: 0, exp: '山地から海までのきょりが短くかたむきが急だからです。' },
+            { id: 85, unit: '単元1：思考力', q: '岐阜県海津市（輪中）で、家の敷地を石垣で高くし「水屋」をつくった理由は何ですか。', choices: ['堤防が切れたとき、食料を守り安全にひなんするため', '夏の日ざしをさえぎるため', '雪が落ちないようにするため', '遠くのけしきを見るため'], ans: 0, exp: '水害時に家族と大切な食料を守る工夫です。' },
+            { id: 86, unit: '単元1：思考力', q: '岐阜県海津市（輪中）で、低い土地にたまった水を外へ出す「排水機場」が必要だった理由は何ですか。', choices: ['まわりの川より土地が低く、自然に流れ出ないから', '川の水がすべてこおっているから', '雨が一滴も降らないから', '水を高い山の上へ送るため'], ans: 0, exp: '低い土地にたまった雨水をポンプで外へ出す必要があります。' },
+            { id: 87, unit: '単元1：思考力', q: '群馬県嬬恋村で、夏のすずしい気候を生かして「キャベツ」を育てる理由は何ですか。', choices: ['平地が暑い夏に出荷することで、高く売れ新鮮に届けられるから', '冬でも雪がまったく降らないから', 'キャベツが暑さにとても強いから', '海がすぐ近くにあるから'], ans: 0, exp: '出荷時期をずらす抑制さいばいの大きな利点です。' },
+            { id: 88, unit: '単元1：思考力', q: '嬬恋村で収穫したキャベツを、すぐに出荷せず一度「予冷庫」で冷やす理由は何ですか。', choices: ['熱をとって鮮度を保ち、遠くまでいたまずに運ぶため', 'キャベツをこおらせてかたくするため', '重さを重くするため', '色をかえるため'], ans: 0, exp: '収穫後のキャベツの熱をとることで鮮度を長持ちさせます。' },
+            { id: 89, unit: '単元1：思考力', q: '沖縄県の伝統的な家で、屋根がわらをしっくいで固めている理由は何ですか。', choices: ['台風などの強風でかわらが飛ばされるのを防ぐため', '雪をすべり落ちやすくするため', '水をためておくため', '室内の熱をにがさないため'], ans: 0, exp: '台風が多い沖縄ならではの知恵です。' },
+            { id: 90, unit: '単元1：思考力', q: '沖縄県の伝統的な家で、戸を大きく開けられるように広くつくられている理由は何ですか。', choices: ['風通しをよくして、強い暑さや湿気をしのぐため', '冬の寒さをふせぐため', '強い風を室内に入れるため', '雪を中に入れるため'], ans: 0, exp: '風の通り道をつくることで快適に過ごせます。' },
+            { id: 91, unit: '単元1：思考力', q: '北海道の家で「無落雪屋根」や急なかたむきの屋根にする工夫をしている理由は何ですか。', choices: ['落雪事故や重い雪が積もったままになるのを防ぐため', '台風から守るため', '夏にすずしくするため', '雨水をためるため'], ans: 0, exp: '雪国での安全な暮らしを守るための工夫です。' },
+            { id: 92, unit: '単元1：思考力', q: '北海道の家で、「二重まど」にしたり壁を厚くしたりする理由は何ですか。', choices: ['冬の寒さを防ぎ、だんぼうの空気をにがさないため', '外の音を聞きやすくするため', '風通しをよくするため', '台風にそなえるため'], ans: 0, exp: '断熱性を高めて室内を暖かく保ちます。' },
+            { id: 93, unit: '単元1：思考力', q: '北海道の十勝地方で、同じ畑に毎年ちがう作物を植える「輪作」を行う理由は何ですか。', choices: ['土の栄養のかたよりや病気・害虫が増えるのを防ぐため', '収穫量を半分にするため', '毎日水をやりすぎないようにするため', '畑の面積を広げるため'], ans: 0, exp: '毎年作物をかえることで、土の力を保ち病気を防ぎます。' },
 
-            // 単元2: わたしたちの生活と食料生産
-            { id: 'u2-1', unit: UNITS[1], level: 'easy',
-              q: '東北地方では、日本の米の収穫量のうち、おおよそどれくらいをつくっていますか。',
-              choices: ['4分の1以上', '半分以上', '10分の1以下', '約5％'], ans: 0,
-              exp: '東北地方は日本の米の収穫量の4分の1以上（約26.9％）を生産しており、収穫量上位10道県に多くの県が入っています。' },
-            { id: 'u2-2', unit: UNITS[1], level: 'normal',
-              q: '山形県庄内平野で、夏に南東からふくあたたかくかわいた季節風は、稲の病気を防ぐことから何と呼ばれていますか。',
-              choices: ['宝の風', '北の風', '潮風', '季節風'], ans: 0,
-              exp: '庄内平野では夏にふくあたたかくかわいた風が稲の葉をかわかし、病気を防ぐことから「宝の風」と呼ばれています。' },
-            { id: 'u2-3', unit: UNITS[1], level: 'normal',
-              q: '米づくりの作業のうち、田に水を入れ、土を平らにならす作業を何といいますか。',
-              choices: ['代かき', '田おこし', '中干し', 'だっこく'], ans: 0,
-              exp: '土を耕すのが「田おこし」、水を入れて平らにならすのが「代かき」、夏に水をいったんぬくのが「中干し」です。' },
-            { id: 'u2-4', unit: UNITS[1], level: 'normal',
-              q: '米づくりの「耕地整理」で、用水路と排水路を分けたり、田の形を長方形に大きく整えたりする主な目的は何ですか。',
-              choices: ['機械を使いやすくし、生産性を高めるため', '水をためて魚を育てるため', '農作業にかかる時間を長くするため', '田を小さく分けるため'], ans: 0,
-              exp: '耕地整理と機械化（トラクター・田植え機・コンバイン）を進めることで、米づくりの労働時間が短くなり、生産性が高まりました。' },
-            { id: 'u2-5', unit: UNITS[1], level: 'easy',
-              q: '農家が中心となってつくり、営農指導員が技術を教えたり、米をせんでんしたりして農家を支える団体をアルファベットで何といいますか。',
-              choices: ['JA（農業協同組合）', 'POS', 'ICT', 'SNS'], ans: 0,
-              exp: 'JA（農業協同組合）は、栽培計画づくりや農機具のはん売、米のせんでんなどを通じて農家を支えています。' },
-            { id: 'u2-6', unit: UNITS[1], level: 'normal',
-              q: '山形県鶴岡市の水田農業研究所などで、いろいろな品種のよいところをかけ合わせて「つや姫」などの新しい品種をつくることを何といいますか。',
-              choices: ['品種改良', '耕地整理', '転作', '輪作'], ans: 0,
-              exp: 'よい性質をかけ合わせて新しい品種をつくることを「品種改良」といいます。最近は夏の高温に強い品種の開発も進んでいます。' },
-            { id: 'u2-7', unit: UNITS[1], level: 'normal',
-              q: '水田で米づくりをやめて、大豆やねぎなどの米以外の作物をつくることを何といいますか。',
-              choices: ['転作', '輪作', '促成さいばい', '抑制さいばい'], ans: 0,
-              exp: '米が余るようになったため、生産量をおさえる減反政策が行われ、多くの農家が野菜などへの「転作」を行いました。' },
-            { id: 'u2-8', unit: UNITS[1], level: 'normal',
-              q: '福井県福井平野などで導入されている、ロボット技術やGPSなどの情報通信技術（ICT）を活用した農業を何といいますか。',
-              choices: ['スマート農業', '伝統農業', '放牧農業', '家内農業'], ans: 0,
-              exp: '自動運転トラクターなど、ICTを活用して省力化・大規模化を図る農業を「スマート農業」といいます。' },
-            { id: 'u2-9', unit: UNITS[1], level: 'easy',
-              q: '日本の近海に広がっている、水深200mくらいまでのゆるやかなかたむきの海底を何といいますか。',
-              choices: ['大陸だな', '潮目', '海溝', '河口'], ans: 0,
-              exp: '大陸だなは海そうがよく育ち、魚のエサになるプランクトンが多いため、よい漁場になります。' },
-            { id: 'u2-10', unit: UNITS[1], level: 'normal',
-              q: '暖流の「黒潮（日本海流）」と寒流の「親潮（千島海流）」がぶつかり、豊かな漁場になっている沖合はどこですか。',
-              choices: ['三陸沖', '沖縄沖', '九州西沖', '北海道北沖'], ans: 0,
-              exp: '黒潮と親潮がぶつかる「潮目」が三陸沖などにでき、プランクトンが集まるよい漁場になります。' },
-            { id: 'u2-11', unit: UNITS[1], level: 'normal',
-              q: '10t未満の船や定置あみ、地引きあみを使って行う漁業を何といいますか。',
-              choices: ['沿岸漁業', '沖合漁業', '遠洋漁業', '養しょく漁業'], ans: 0,
-              exp: '10t未満や定置あみなどが「沿岸漁業」、10t以上で数日がかりが「沖合漁業」、遠くの海で長期間行うのが「遠洋漁業」です。' },
-            { id: 'u2-12', unit: UNITS[1], level: 'normal',
-              q: 'たまごからかえした稚魚などを、海や川に放流して自然の中で大きく育ててからとる漁業を何といいますか。',
-              choices: ['さいばい漁業', '養しょく漁業', '遠洋漁業', '沖合漁業'], ans: 0,
-              exp: '放流して自然の中で育てるのが「さいばい漁業」、いけすで出荷サイズまで育てるのが「養しょく漁業」です。' },
-            { id: 'u2-13', unit: UNITS[1], level: 'normal',
-              q: '1970年代から日本の「遠洋漁業」の漁獲量が大きく減った主な理由は何ですか。',
-              choices: ['各国が排他的経済水域を設定し、外国の船がとる魚の量を制限したため', '魚を食べる人が世界中でいなくなったため', '日本の漁船が小さくなったため', '赤潮がすべての海で減ったため'], ans: 0,
-              exp: '1977年ごろから各国が沿岸200海里の排他的経済水域を設定したことで、遠洋漁業の漁獲量が減りました。' },
-            { id: 'u2-14', unit: UNITS[1], level: 'normal',
-              q: '香川県の瀬戸内海で、オリーブの葉を加えたえさをあたえて養しょくされているブランド魚は何ですか。',
-              choices: ['オリーブハマチ', '関あじ', '越前ガニ', 'ほたるいか'], ans: 0,
-              exp: '香川県では秋〜冬に「オリーブハマチ」、春に「讃岐さーもん」と時期をずらして1年中養しょくを行っています。' },
-            { id: 'u2-15', unit: UNITS[1], level: 'easy',
-              q: '消費量にしめる国内の生産量のわりあいを「食料自給率」といいますが、日本のカロリーベースの食料自給率は現在およそ何％ですか。',
-              choices: ['約38％', '約18％', '約68％', '約88％'], ans: 0,
-              exp: 'パンなどの洋食や肉類を多く食べるようになったため、日本の食料自給率は約38％と先進国の中で低くなっています。' },
-            { id: 'u2-16', unit: UNITS[1], level: 'easy',
-              q: '次のうち、国内で消費される量の約98％（ほぼ100％）を国内生産でまかなえている農産物はどれですか。',
-              choices: ['米', '小麦', '大豆', '果物'], ans: 0,
-              exp: '米は約98％を自給できますが、小麦は約17％、大豆は約7％と多くを輸入にたよっています。' },
-            { id: 'u2-17', unit: UNITS[1], level: 'normal',
-              q: '牛肉のシールにある「個体識別番号」のように、食品がいつ・どこで・どのように生産され運ばれたかを消費者にわかるようにするしくみを何といいますか。',
-              choices: ['トレーサビリティ', 'フードマイレージ', '地産地消', 'POSシステム'], ans: 0,
-              exp: '食の安心・安全を守るため、生産から販売までの記録を追跡できる「トレーサビリティ」のしくみが整えられています。' },
-            { id: 'u2-18', unit: UNITS[1], level: 'normal',
-              q: '食料の生産地から食卓までのきょりを数字で表す考え方を何といいますか。',
-              choices: ['フードマイレージ', 'トレーサビリティ', 'バーチャルウォーター', '食品ロス'], ans: 0,
-              exp: '輸送に石油を多く使う輸入食品は環境への負担が大きいため、フードマイレージが短い地元の食材を食べる「地産地消」が進められています。' },
-            { id: 'u2-19', unit: UNITS[1], level: 'easy',
-              q: '売れ残りや期限をすぎた食品、食べ残しなど、まだ食べられるのに大量にすてられることを何といいますか。',
-              choices: ['食品ロス', '食料自給率', '地産地消', 'フードマイレージ'], ans: 0,
-              exp: '日本では食品ロスを減らすための取り組みが、スーパーや家庭で進められています。' },
-            { id: 'u2-20', unit: UNITS[1], level: 'normal',
-              q: '肉牛の飼育がさかんな宮崎県などで、子牛を産ませて8〜9か月ほどまで育てる農家を何といいますか。',
-              choices: ['繁殖農家', '肥育農家', '専業農家', '兼業農家'], ans: 0,
-              exp: '子牛を8〜9か月まで育てるのが「繁殖農家」、それを買い取って出荷するまで育てるのが「肥育農家」です。' },
+            // 単元2：わたしたちの生活と食料生産（94〜146）
+            { id: 94, unit: '単元2：食料生産', q: '田畑でさいばいされる米・野菜・果物などをまとめて何といいますか。', choices: ['農作物', '畜産物', '水産物', '林産物'], ans: 0, exp: '農業で育てられる作物を農作物といいます。' },
+            { id: 95, unit: '単元2：食料生産', q: '家畜から生産される牛乳・肉・たまごなどをまとめて何といいますか。', choices: ['農作物', '畜産物', '水産物', '工業製品'], ans: 1, exp: '牛・豚・鶏などから得られる食品を畜産物といいます。' },
+            { id: 96, unit: '単元2：食料生産', q: '海や川からとれる魚・貝・海そうなどをまとめて何といいますか。', choices: ['農作物', '畜産物', '水産物', '鉱産物'], ans: 2, exp: '水産業で得られる魚介類などを水産物といいます。' },
+            { id: 97, unit: '単元2：食料生産', q: '米の収穫量が全国で最も多い地方はどこですか。', choices: ['九州地方', '東北地方', '関東地方', '中国地方'], ans: 1, exp: '東北地方は日本の米づくりの中心です。' },
+            { id: 98, unit: '単元2：食料生産', q: '中部地方で最も米の収穫量が多い（全国第1位の）県はどこですか。', choices: ['山形県', '新潟県', '秋田県', '北海道'], ans: 1, exp: '越後平野を中心に新潟県が全国1位です。' },
+            { id: 99, unit: '単元2：食料生産', q: 'みかんの生産量が全国第1位の県はどこですか。', choices: ['和歌山県', '愛媛県', '静岡県', '青森県'], ans: 0, exp: 'みかんの生産量は和歌山県が全国1位です。' },
+            { id: 100, unit: '単元2：食料生産', q: 'りんごの生産量が全国第1位の県はどこですか。', choices: ['長野県', '青森県', '山形県', '秋田県'], ans: 1, exp: 'りんごは青森県が全国1位です。' },
+            { id: 101, unit: '単元2：食料生産', q: 'ももの生産量が全国第1位の県はどこですか。', choices: ['山梨県', '福島県', '長野県', '岡山県'], ans: 0, exp: 'ももやぶどうは山梨県が全国1位です。' },
+            { id: 102, unit: '単元2：食料生産', q: '乳牛が全国の約60%飼育されている都道府県はどこですか。', choices: ['栃木県', '北海道', '熊本県', '岩手県'], ans: 1, exp: '北海道は酪農が非常にさかんです。' },
+            { id: 103, unit: '単元2：食料生産', q: '肉牛の飼育頭数が全国で最も多い2つの道県は、北海道ともう1つはどこですか。', choices: ['鹿児島県', '青森県', '新潟県', '和歌山県'], ans: 0, exp: '肉用牛は鹿児島県と北海道で多く飼育されています。' },
+            { id: 104, unit: '単元2：食料生産', q: '庄内平野がある都道府県はどこですか。', choices: ['秋田県', '山形県', '新潟県', '宮城県'], ans: 1, exp: '庄内平野は山形県の日本海側に広がっています。' },
+            { id: 105, unit: '単元2：食料生産', q: '庄内平野を流れる大きな川は何ですか。', choices: ['最上川', '信濃川', '利根川', '石狩川'], ans: 0, exp: '最上川は庄内平野に豊かな水と肥えた土を運びます。' },
+            { id: 106, unit: '単元2：食料生産', q: '山形県の庄内平野を流れる「最上川」は、日本海と太平洋のどちらにそそぎますか。', choices: ['日本海', '太平洋', '瀬戸内海', 'オホーツク海'], ans: 0, exp: '最上川は山形県を流れて日本海にそそぎます。' },
+            { id: 107, unit: '単元2：食料生産', q: '庄内平野で夏にふく、稲の病気を防ぎじょうぶな稲を育てるあたたかくかわいた風を何といいますか。', choices: ['やませ', '宝の風', '季節風', 'つゆ'], ans: 1, exp: '庄内平野ではこの風を「宝の風」と呼んで大切にしています。' },
+            { id: 108, unit: '単元2：食料生産', q: '米づくりで、田に水を入れて平らにならす作業を何といいますか。', choices: ['代かき', '中干し', '耕地整理', '転作'], ans: 0, exp: '田植えの前に水を入れて土を平らにする作業が代かきです。' },
+            { id: 109, unit: '単元2：食料生産', q: '米づくりで、夏に田の水をいったん全部ぬいて土をかわかす作業を何といいますか。', choices: ['代かき', '中干し', '耕地整理', '品種改良'], ans: 1, exp: '土に空気を入れて根をじょうぶにするための中干しです。' },
+            { id: 110, unit: '単元2：食料生産', q: '農作業の効率を高めるため、用水路と排水路を分け、田の形を長方形に整えて区画を広げる工事を何といいますか。', choices: ['耕地整理', '治水工事', '植林', '転作'], ans: 0, exp: '大型機械を使いやすくするために耕地整理が行われました。' },
+            { id: 111, unit: '単元2：食料生産', q: '家族全員が農業以外の仕事を持たない農家を何といいますか。', choices: ['専業農家', '兼業農家', '企業農家', '副業農家'], ans: 0, exp: '農業のみを仕事にするのが専業農家です。' },
+            { id: 112, unit: '単元2：食料生産', q: '家族の中に農業以外の仕事で働く人がいる農家を何といいますか。', choices: ['専業農家', '兼業農家', '酪農家', '大規模農家'], ans: 1, exp: '農業以外の収入がある農家を兼業農家といいます。' },
+            { id: 113, unit: '単元2：食料生産', q: '収穫した「もみ」をかんそう・保管するために運びこむ大きな倉庫のような施設を何といいますか。', choices: ['予冷庫', 'カントリーエレベーター', '排水機場', '検疫所'], ans: 1, exp: 'JAなどが中心となって米を効率よく乾燥・保管します。' },
+            { id: 114, unit: '単元2：食料生産', q: 'いろいろな品種のよい性質をかけ合わせて、新しい品種をつくることを何といいますか。', choices: ['品種改良', '耕地整理', '輪作', 'スマート農業'], ans: 0, exp: 'つや姫やコシヒカリなどおいしい米が品種改良で生まれました。' },
+            { id: 115, unit: '単元2：食料生産', q: '農家の集まりで、技術の指導や米のせんでん・出荷を行う組織（略称）は何ですか。', choices: ['JA（農業協同組合）', 'POS', 'GPS', 'SDGs'], ans: 0, exp: 'JAは農家のくらしと農業を支える協同組合です。' },
+            { id: 116, unit: '単元2：食料生産', q: '農業協同組合（JA）の職員で、農家に栽培の技術を指導する人を何といいますか。', choices: ['営農指導員', '気象予報士', '検査官', '販売員'], ans: 0, exp: '営農指導員が米づくりのアドバイスを行います。' },
+            { id: 117, unit: '単元2：食料生産', q: '水田を畑にして、大豆や野菜など米以外の作物をつくることを何といいますか。', choices: ['転作', '輪作', '二毛作', '促成さいばい'], ans: 0, exp: '米の生産量を調整するため、転作で他の作物も育てます。' },
+            { id: 118, unit: '単元2：食料生産', q: 'ロボット技術や情報通信技術（ICT・GPSなど）を活用して、効率的に行う農業を何といいますか。', choices: ['スマート農業', '有機農業', '近郊農業', '伝統農業'], ans: 0, exp: 'ドローンや自動運転トラクターなどを使う新しい農業です。' },
+            { id: 119, unit: '単元2：食料生産', q: '日本の近海で、暖流（黒潮）と寒流（親潮）がぶつかりよい漁場になっている海域はどこですか。', choices: ['三陸沖', '沖縄沖', '有明海', '瀬戸内海'], ans: 0, exp: '三陸沖は潮目（しおめ）ができ、豊かな漁場になります。' },
+            { id: 120, unit: '単元2：食料生産', q: '日本の近海に広がる、水深200mくらいまでのゆるやかなかたむきのある海底を何といいますか。', choices: ['大陸だな', '海溝', '火山', 'さんご礁'], ans: 0, exp: '日光が届くためプランクトンが多く、よい漁場になります。' },
+            { id: 121, unit: '単元2：食料生産', q: '遠くの海に出かけて長期間行う漁業を何といいますか。', choices: ['遠洋漁業', '沖合漁業', '沿岸漁業', '養しょく漁業'], ans: 0, exp: '数か月から1年かけて遠方の海で漁をします。' },
+            { id: 122, unit: '単元2：食料生産', q: '10t以上の船で数日がかりで行う漁業を何といいますか。', choices: ['遠洋漁業', '沖合漁業', '沿岸漁業', 'さいばい漁業'], ans: 1, exp: '日本の漁業で最も漁獲量が多いのが沖合漁業です。' },
+            { id: 123, unit: '単元2：食料生産', q: '10t未満の船や定置あみなどで、海岸の近くで行う漁業を何といいますか。', choices: ['遠洋漁業', '沖合漁業', '沿岸漁業', '養しょく漁業'], ans: 2, exp: '日帰りで海岸近くで行う小規模な漁業です。' },
+            { id: 124, unit: '単元2：食料生産', q: '「遠洋漁業・沖合漁業・沿岸漁業」のうち、日帰りでできる最も小さな規模の漁業はどれですか。', choices: ['遠洋漁業', '沖合漁業', '沿岸漁業', 'どれでもない'], ans: 2, exp: '沿岸漁業は10t未満の船などで日帰りで行います。' },
+            { id: 125, unit: '単元2：食料生産', q: '魚などを出荷できる大きさまで、いけすなどで育てる漁業を何といいますか。', choices: ['養しょく漁業', 'さいばい漁業', '遠洋漁業', '沖合漁業'], ans: 0, exp: '「育てる漁業」のうち、出荷まで育てるのが養しょくです。' },
+            { id: 126, unit: '単元2：食料生産', q: 'たまごからかえした稚魚を放流し、自然の海の中で育てる漁業を何といいますか。', choices: ['養しょく漁業', 'さいばい漁業', '沿岸漁業', '沖合漁業'], ans: 1, exp: '稚魚を放流して自然の海で育てるのがさいばい漁業です。' },
+            { id: 127, unit: '単元2：食料生産', q: '海中のプランクトンが大量に発生し、海の色が赤っぽくなって魚が死ぬ被害が出る現象を何といいますか。', choices: ['赤潮', '高潮', '津波', '潮目'], ans: 0, exp: '養しょくの魚に大きな被害が出ることがあります。' },
+            { id: 128, unit: '単元2：食料生産', q: '1970年代後半から日本の遠洋漁業の漁獲量が大きく減った主な理由は何ですか。', choices: ['各国が排他的経済水域（200海里水域）を設定したため', '魚がすべて消えたため', '漁船がなくなったため', '日本人が魚を食べなくなったため'], ans: 0, exp: '外国の船の漁が制限されたことが主な理由です。' },
+            { id: 129, unit: '単元2：食料生産', q: '食料の消費量にしめる、国内で生産された食料のわりあいを何といいますか。', choices: ['食料自給率', 'フードマイレージ', '食品ロス', '地産地消'], ans: 0, exp: '日本のカロリーベースの食料自給率は約38%（近年は約38%前後）です。' },
+            { id: 130, unit: '単元2：食料生産', q: 'まだ食べられるのに、売れ残りや期限切れなどで大量にすてられている食品のことを何といいますか。', choices: ['食品ロス', 'リサイクル', '赤潮', 'ゴミ問題'], ans: 0, exp: '世界でも日本でも食品ロス削減が課題となっています。' },
+            { id: 131, unit: '単元2：食料生産', q: '「食品ロス」を減らすため、私たちにできることは何ですか。', choices: ['食べ残しをしない・必要な分だけ買う', 'たくさん買って期限切れにする', 'すべて輸入する', '外食しかしない'], ans: 0, exp: '身近なところから減らす行動が大切です。' },
+            { id: 132, unit: '単元2：食料生産', q: '食品がいつ・どこで・どのようにつくられ運ばれたかの記録を、消費者にもわかるようにするしくみを何といいますか。', choices: ['トレーサビリティ', 'フードマイレージ', '地産地消', '食料自給率'], ans: 0, exp: '食の安心・安全を確認できる重要な仕組みです。' },
+            { id: 133, unit: '単元2：食料生産', q: '牛肉のシールに表示され、生産者や生産の記録を調べることができる番号を何といいますか。', choices: ['個体識別番号', '郵便番号', '電話番号', 'マイナンバー'], ans: 0, exp: '10けたの番号で牛の履歴を調べられます。' },
+            { id: 134, unit: '単元2：食料生産', q: '港や空港で、輸入される食料品の衛生・安全性を検査する施設を何といいますか。', choices: ['検疫所', '排水機場', '予冷庫', '下水処理場'], ans: 0, exp: '害虫や病気、農薬基準などを厳しく検査します。' },
+            { id: 135, unit: '単元2：食料生産', q: '食料の生産地から食卓までのきょりを表す考え方を何といいますか。', choices: ['フードマイレージ', 'トレーサビリティ', '食料自給率', '地産地消'], ans: 0, exp: '輸入が多いとフードマイレージが大きくなります。' },
+            { id: 136, unit: '単元2：食料生産', q: '地元の農産物を地元で消費することをすすめる取り組みを何といいますか。', choices: ['地産地消', '現地生産', '仲間まわし', '輪作'], ans: 0, exp: '新鮮な食材を食べられ、輸送のCO2も減らせます。' },
+            { id: 137, unit: '単元2：思考力', q: '山形県の庄内平野が、日本有数の米どころとして発展できた自然的な理由は何ですか。', choices: ['最上川の豊かな水と肥えた土、夏の「宝の風」があるから', '一年中雪がまったく降らないから', '山が多くて平らな土地がないから', '南国のように一年中暑いから'], ans: 0, exp: '水・土・風の条件が米づくりに非常に適しています。' },
+            { id: 138, unit: '単元2：思考力', q: '米づくりで、夏に田の水をいったんぬいて土をかわかす「中干し」を行う理由は何ですか。', choices: ['土に空気を入れて根をじょうぶにし、稲刈り機が入りやすくするため', '田んぼの土を流すため', '稲を枯らすため', '魚を育てるため'], ans: 0, exp: '丈夫な稲を育て、秋の作業を効率よく行うためです。' },
+            { id: 139, unit: '単元2：思考力', q: '米づくりで、用水路と排水路を分け、田の形を長方形に広げる「耕地整理」を行った理由は何ですか。', choices: ['水の管理をしやすくし、大型機械で効率よく作業するため', '田んぼの数を減らすため', '手作業だけにするため', '川をせき止めるため'], ans: 0, exp: '作業効率を大幅に高めるための工夫です。' },
+            { id: 140, unit: '単元2：思考力', q: 'JAが中心となって「カントリーエレベーター」でかんそう・保管する理由は何ですか。', choices: ['品質を一定に保ち、効率よく大量にかんそう・出荷するため', '米を安く売るため', '農家ごとに別々に保管するため', '水をたくさんかけるため'], ans: 0, exp: '農家ごとの機械購入の負担も減らせます。' },
+            { id: 141, unit: '単元2：思考力', q: '日本の近海「三陸沖」が世界有数のよい漁場になっている理由は何ですか。', choices: ['暖流の黒潮と寒流の親潮がぶつかり、プランクトンが豊富だから', '一年中海がこおっているから', '川が流れ込んでいないから', '魚が逃げられないから'], ans: 0, exp: '潮目にプランクトンが集まり、多くの魚が回遊してきます。' },
+            { id: 142, unit: '単元2：思考力', q: '1970年代後半から日本の「遠洋漁業」の漁獲量が大きく減った理由は何ですか。', choices: ['世界各国が200海里水域を設定し、外国船の漁を制限したから', '日本の船がすべてなくなったから', '海の魚がいなくなったから', '貿易が禁止されたから'], ans: 0, exp: '排他的経済水域の設定により漁場が制限されました。' },
+            { id: 143, unit: '単元2：思考力', q: '「養しょく漁業」や「さいばい漁業」に力を入れている理由は何ですか。', choices: ['海の資源を守りながら、安定して魚をとどけられるようにするため', '魚をぜんぶとりつくすため', '外国の海だけで漁をするため', '魚を食べないようにするため'], ans: 0, exp: 'とりすぎを防ぎ、将来にわたって魚を食べるための工夫です。' },
+            { id: 144, unit: '単元2：思考力', q: '牛肉のパッケージなどに「個体識別番号」がつけられている理由は何ですか。', choices: ['生産の記録を消費者が確認でき、食の安心・安全を守るため', 'ねだんを高くするため', '早く運ぶため', '海外へ輸出するため'], ans: 0, exp: 'トレーサビリティによって安心して購入できます。' },
+            { id: 145, unit: '単元2：思考力', q: '港や空港に「検疫所」をおいて輸入食料品を検査している理由は何ですか。', choices: ['病気や害虫、基準超えの農薬が国内に入るのを防ぐため', '食べ物の重さをはかるため', '税金を安くするため', '商品を安く売るため'], ans: 0, exp: '人々の健康と国内の農業を守るためです。' },
+            { id: 146, unit: '単元2：思考力', q: '地元の農産物を地元で消費する「地産地消」がすすめられている理由は何ですか。', choices: ['輸送きょり・CO2を減らせ、新鮮なものを食べ地域も元気になるから', '外国の食べ物を増やすため', '輸送費用を高くするため', '農業を減らすため'], ans: 0, exp: '消費者・農家・環境のすべてにメリットがあります。' },
 
-            // 単元3: わたしたちの生活と工業生産
-            { id: 'u3-1', unit: UNITS[2], level: 'easy',
-              q: '現在の日本で、工業生産額が最も多い工業の種類は何ですか。',
-              choices: ['機械工業', 'せんい工業', '食料品工業', '金属工業'], ans: 0,
-              exp: '1935年ごろはせんい工業が中心でしたが、現在は機械工業（自動車など）が全体の約45％をしめて1位です。' },
-            { id: 'u3-2', unit: UNITS[2], level: 'easy',
-              q: '工業地帯・工業地域の中で、工業生産額が日本第1位（約55兆円）の工業地帯はどこですか。',
-              choices: ['中京工業地帯', '阪神工業地帯', '京浜工業地帯', '北九州工業地域'], ans: 0,
-              exp: '愛知県・三重県・岐阜県に広がる中京工業地帯は、自動車などの輸送用機械工業がさかんで生産額1位です。' },
-            { id: 'u3-3', unit: UNITS[2], level: 'normal',
-              q: '東京湾から九州北部にかけての太平洋ぞいに、工業地域・工業地帯が帯のように集まっている地域を何といいますか。',
-              choices: ['太平洋ベルト', '日本海ベルト', '中央高地', '北陸地域'], ans: 0,
-              exp: '原材料を輸入したり製品を輸出したりするのに船が便利なため、太平洋ベルトに工業が集まり、全国の生産額の半分以上をしめます。' },
-            { id: 'u3-4', unit: UNITS[2], level: 'normal',
-              q: '働く人が300人未満の「中小工場」は、日本の全工場数の約何％をしめていますか。',
-              choices: ['約98％', '約50％', '約30％', '約10％'], ans: 0,
-              exp: '工場数の約98.4％、働く人の約67％が中小工場です。生産額では大工場が約51％、中小工場が約49％です。' },
-            { id: 'u3-5', unit: UNITS[2], level: 'easy',
-              q: '輸送用機械（自動車など）の生産額が全国1位の県は愛知県ですが、特に自動車の生産がさかんな市はどこですか。',
-              choices: ['豊田市', '名古屋市', '堺市', '高岡市'], ans: 0,
-              exp: '愛知県豊田市には自動車の組み立て工場と多くの関連工場（部品工場）が集まっています。' },
-            { id: 'u3-6', unit: UNITS[2], level: 'normal',
-              q: '自動車をつくる工場で、鉄の板を機械で打ちぬいたり曲げたりしてドアや屋根の形をつくる作業を何といいますか。',
-              choices: ['プレス', 'ようせつ', 'とそう', '検査'], ans: 0,
-              exp: '自動車は「プレス → ようせつ → とそう → 組み立て → 検査」の順につくられます。' },
-            { id: 'u3-7', unit: UNITS[2], level: 'normal',
-              q: '自動車の組み立て工場の近くに集まり、組み立てる順番通りに「必要なときに必要な数だけ」部品をとどける工場を何といいますか。',
-              choices: ['関連工場', '大工場', '国営工場', '海外工場'], ans: 0,
-              exp: '1台の自動車は約3万個の部品からできており、関連工場から組み立て工場へタイミングよく運ばれます。' },
-            { id: 'u3-8', unit: UNITS[2], level: 'normal',
-              q: '自動車会社が、消費地に近い海外に工場をつくり、その国で自動車を生産・はん売することを何といいますか。',
-              choices: ['現地生産', '伝統工業', '地産地消', '品種改良'], ans: 0,
-              exp: 'その国の人の好みに合った車を早く安くとどけ、その国の産業発展にも役立てるため、現地生産が増えています。' },
-            { id: 'u3-9', unit: UNITS[2], level: 'normal',
-              q: '走るときに二酸化炭素を出さない、水素と酸素から電気をつくって水だけ排出する自動車を何といいますか。',
-              choices: ['燃料電池自動車', 'ガソリン車', 'トラック', 'キャリアカー'], ans: 0,
-              exp: '脱炭素社会をめざし、燃料電池自動車や電気自動車などの環境にやさしい車の開発が進んでいます。' },
-            { id: 'u3-10', unit: UNITS[2], level: 'normal',
-              q: '製鉄所で鉄をつくるために使われる原料のうち、100％国内で生産されているものはどれですか。',
-              choices: ['石灰石', '鉄鉱石', '石炭', '石油'], ans: 0,
-              exp: '鉄鉱石や石炭はほとんどを海外から輸入していますが、石灰石は100％国内で生産されています。' },
-            { id: 'u3-11', unit: UNITS[2], level: 'normal',
-              q: '石油工場を中心に、石油製品を原料や燃料にする工場が集まり、パイプラインで結ばれているところを何といいますか。',
-              choices: ['石油化学コンビナート', '工業団地', 'トラックターミナル', '企業城下町'], ans: 0,
-              exp: '広島県と山口県にまたがる岩国大竹コンビナートは、日本で最も古い石油化学コンビナートです。' },
-            { id: 'u3-12', unit: UNITS[2], level: 'normal',
-              q: '日本の国内の貨物輸送で、1960年度にくらべて現在（2021年度）大きく増え、最もわりあいが高い輸送方法は何ですか。',
-              choices: ['自動車（トラック）', '鉄道', '船', '飛行機'], ans: 0,
-              exp: '自動車輸送は55.4％で最多です。船は重くてかさばる大型のもの、飛行機は小さくて軽く高価な精密機械などを運ぶのに向いています。' },
-            { id: 'u3-13', unit: UNITS[2], level: 'easy',
-              q: '日本の貿易で、原油（石油）を多く輸入している相手国はどれですか。',
-              choices: ['サウジアラビア・アラブ首長国連邦', 'ブラジル・オーストラリア', 'アメリカ・カナダ', '中国・韓国'], ans: 0,
-              exp: '石油はサウジアラビアやアラブ首長国連邦などから、鉄鉱石はオーストラリアやブラジルから多く輸入しています。' },
-            { id: 'u3-14', unit: UNITS[2], level: 'normal',
-              q: '伝統的な技術を生かした工業製品のうち、日本のめがねわく生産の90％以上をしめる「福井県鯖江市」の特産品は何ですか。',
-              choices: ['めがねわく', '輪島塗', '有田焼', '堺打刃物'], ans: 0,
-              exp: '石川県輪島市は輪島塗、富山県高岡市は高岡銅器、大阪府堺市は堺打刃物、佐賀県有田町は有田焼が有名です。' },
-            { id: 'u3-15', unit: UNITS[2], level: 'normal',
-              q: '東京都大田区の中小工場どうしが、得意な技術をもちよって高い品質の製品をつくることを何と呼んでいますか。',
-              choices: ['仲間まわし', '現地生産', '品種改良', '輪作'], ans: 0,
-              exp: '大田区には「オンリーワン」の技術をもつ中小工場が約3500あり、「仲間まわし」で協力してものづくりを行っています。' },
+            // 単元3：わたしたちの生活と工業生産（147〜198）
+            { id: 147, unit: '単元3：工業生産', q: '原材料に道具や機械を使って手を加え、人の役に立つ製品をつくる産業を何といいますか。', choices: ['農業', '工業', '商業', '林業'], ans: 1, exp: '原材料を加工して製品をつくるのが工業です。' },
+            { id: 148, unit: '単元3：工業生産', q: '東京都や神奈川県・埼玉県を中心に広がる工業地帯は何ですか。', choices: ['京浜工業地帯', '中京工業地帯', '阪神工業地帯', '北九州工業地域'], ans: 0, exp: '京浜工業地帯は出版・印刷などの都市型工業もさかんです。' },
+            { id: 149, unit: '単元3：工業生産', q: '愛知県を中心に広がり、日本の工業地帯の中で生産額が最も多いのはどこですか。', choices: ['京浜工業地帯', '中京工業地帯', '阪神工業地帯', '瀬戸内工業地域'], ans: 1, exp: '自動車工業などがさかんな中京工業地帯が1位です。' },
+            { id: 150, unit: '単元3：工業生産', q: '大阪府や兵庫県・京都府を中心に広がる工業地帯は何ですか。', choices: ['京浜工業地帯', '中京工業地帯', '阪神工業地帯', '京葉工業地域'], ans: 2, exp: '阪神工業地帯は近畿地方の中心的な工業地帯です。' },
+            { id: 151, unit: '単元3：工業生産', q: '関東地方南部から九州地方北部にかけて帯のように広がる、工業生産額の2分の1以上をしめる地域を何といいますか。', choices: ['太平洋ベルト', '日本海ベルト', '瀬戸内ベルト', '中央ベルト'], ans: 0, exp: '太平洋側の沿岸に大工業地帯・地域が集まっています。' },
+            { id: 152, unit: '単元3：工業生産', q: '働く人が300人未満の工場を何といいますか。', choices: ['大工場', '中小工場', '関連工場', '本店'], ans: 1, exp: '日本の工場数の約98%は中小工場です。' },
+            { id: 153, unit: '単元3：工業生産', q: '働く人が300人以上の工場を何といいますか。', choices: ['大工場', '中小工場', '町工場', '下請け'], ans: 0, exp: '大工場は大量生産により高い生産額を生み出しています。' },
+            { id: 154, unit: '単元3：工業生産', q: '日本の工場数では、大工場と中小工場のどちらが約98%をしめますか。', choices: ['大工場', '中小工場', '同じくらい', 'わからない'], ans: 1, exp: '数の上では中小工場が圧倒的に多いです。' },
+            { id: 155, unit: '単元3：工業生産', q: '日本の工業生産額では、大工場と中小工場のどちらのほうがやや多いですか。', choices: ['大工場', '中小工場', '同じくらい', 'ゼロ'], ans: 0, exp: '高価な製品を大量生産するため大工場がやや多くなります。' },
+            { id: 156, unit: '単元3：工業生産', q: '愛知県にあり、自動車の生産が特にさかんな市はどこですか。', choices: ['名古屋市', '豊田市', '岡崎市', '一宮市'], ans: 1, exp: '豊田市には大規模な自動車工場が集まっています。' },
+            { id: 157, unit: '単元3：工業生産', q: '中京工業地帯の中心にあり、自動車の組み立て工場が集まる都市はどこですか。', choices: ['豊田市（愛知県）', '浜松市（静岡県）', '川崎市（神奈川県）', '堺市（大阪府）'], ans: 0, exp: '愛知県豊田市は自動車工業のまちとして有名です。' },
+            { id: 158, unit: '単元3：工業生産', q: '自動車づくりで、鉄板を大きな機械で車の形に押して加工する工程を何といいますか。', choices: ['プレス', 'ようせつ', 'とそう', '組み立て'], ans: 0, exp: 'プレス工程で鉄板をドアやボディの形にします。' },
+            { id: 159, unit: '単元3：工業生産', q: '自動車づくりで、プレスした部品を熱でくっつける工程を何といいますか。', choices: ['プレス', 'ようせつ', 'とそう', '検査'], ans: 1, exp: 'ロボットなどを使って正確にくっつけるのがようせつです。' },
+            { id: 160, unit: '単元3：工業生産', q: '自動車づくりで、ボディに色をぬる工程を何といいますか。', choices: ['プレス', 'ようせつ', 'とそう', '組み立て'], ans: 2, exp: 'さびを防ぎ美しく仕上げるため、とそう工程があります。' },
+            { id: 161, unit: '単元3：工業生産', q: '自動車づくりの工程で、「プレス → ようせつ → とそう → 組み立て」の最後に行う工程は何ですか。', choices: ['検査', '輸出', '設計', '販売'], ans: 0, exp: '安全に走れるか最後に厳しい検査を行います。' },
+            { id: 162, unit: '単元3：工業生産', q: '組み立て工場から注文を受けて、部品をつくる工場を何といいますか。', choices: ['関連工場', '大工場', '製鉄所', '組合'], ans: 0, exp: '関連工場が組み立て工場の近くに多く集まっています。' },
+            { id: 163, unit: '単元3：工業生産', q: '工場の異常をランプや音で知らせるしくみを何といいますか。', choices: ['アンドン', 'かんばん', 'キャリアカー', 'POS'], ans: 0, exp: '異常時にすぐラインを止めて不良品を防ぎます。' },
+            { id: 164, unit: '単元3：工業生産', q: '部品箱についている、生産や運搬の指示が書かれたカードを何といいますか。', choices: ['かんばん', 'アンドン', 'バーコード', '領収書'], ans: 0, exp: '必要なときに必要なだけ部品を届けるための仕組みです。' },
+            { id: 165, unit: '単元3：工業生産', q: '完成した自動車を近くの販売店へ運ぶ専用トラックを何といいますか。', choices: ['キャリアカー', '自動車専用船', '低温輸送車', 'ミキサー車'], ans: 0, exp: '陸上で車をまとめて運ぶのがキャリアカーです。' },
+            { id: 166, unit: '単元3：工業生産', q: '完成した自動車を海外へ運ぶ専用の船を何といいますか。', choices: ['自動車専用船', 'キャリアカー', 'タンカー', '漁船'], ans: 0, exp: '数千台の車を一度に海外へ運べます。' },
+            { id: 167, unit: '単元3：工業生産', q: '日本の自動車会社が海外に工場をつくり、その国で生産・販売することを何といいますか。', choices: ['現地生産', '地産地消', '仲間まわし', '輸入'], ans: 0, exp: '輸送費や時間を減らし、その国に合った車を作れます。' },
+            { id: 168, unit: '単元3：工業生産', q: '水素と酸素から電気をつくり、水だけ排出する車を何といいますか。', choices: ['燃料電池自動車', 'ガソリン車', '電気自動車', 'ディーゼル車'], ans: 0, exp: '環境に非常にやさしい次世代自動車です。' },
+            { id: 169, unit: '単元3：工業生産', q: '充電して走り、二酸化炭素を出さない車を何といいますか。', choices: ['電気自動車', '燃料電池自動車', 'ガソリン車', 'キャリアカー'], ans: 0, exp: '電気自動車（EV）の普及が進んでいます。' },
+            { id: 170, unit: '単元3：工業生産', q: '鉄鉱石などから鉄をつくる工業を何といいますか。', choices: ['製鉄業', '造船業', '石油化学工業', '食品工業'], ans: 0, exp: '製鉄業は自動車や建物などの基礎となる産業です。' },
+            { id: 171, unit: '単元3：工業生産', q: '船をつくる工業を何といいますか。', choices: ['製鉄業', '造船業', '機械工業', '窯業'], ans: 1, exp: '瀬戸内海沿岸などで造船業がさかんです。' },
+            { id: 172, unit: '単元3：工業生産', q: '鉄の原料となるコークスは、何をむし焼きにしてつくられますか。', choices: ['石炭', '石油', '天然ガス', '木材'], ans: 0, exp: '石炭をむし焼きにしてコークスをつくります。' },
+            { id: 173, unit: '単元3：工業生産', q: '石炭をむし焼きにしてつくる「コークス」は、何をつくるための原料になりますか。', choices: ['鉄', 'プラスチック', '紙', 'ガラス'], ans: 0, exp: '鉄鉱石をとかして鉄をつくるのに使われます。' },
+            { id: 174, unit: '単元3：工業生産', q: '石油工場を中心に、石油製品を原料や燃料にする工場が集まり、パイプラインで結ばれた地域を何といいますか。', choices: ['石油化学コンビナート', '太平洋ベルト', '関連工場', '中小工場'], ans: 0, exp: '効率よく原料をやりとりするためにパイプラインで結ばれています。' },
+            { id: 175, unit: '単元3：工業生産', q: '自動車・船・鉄道・飛行機を使って人やものを運ぶことを何といいますか。', choices: ['運輸', '貿易', '生産', '販売'], ans: 0, exp: '運輸は工業製品の材料や完成品を運ぶ大切な働きです。' },
+            { id: 176, unit: '単元3：工業生産', q: '現在の日本の貨物輸送で、最も輸送量が多い輸送方法は何ですか。', choices: ['自動車（トラック）', '鉄道', '船', '飛行機'], ans: 0, exp: 'ドアからドアへ直接運べるためトラック輸送が最多です。' },
+            { id: 177, unit: '単元3：工業生産', q: '日本が輸入している石油の主な輸入相手国は、サウジアラビアともう1つどこですか。', choices: ['アラブ首長国連邦', 'オーストラリア', 'アメリカ合衆国', '中国'], ans: 0, exp: '中東（西アジア）の国々から多くの原油を輸入しています。' },
+            { id: 178, unit: '単元3：工業生産', q: '「サウジアラビア」や「アラブ首長国連邦」は、何という地域にありますか。', choices: ['西アジア（中東）', '東アジア', 'ヨーロッパ', '南アメリカ'], ans: 0, exp: '石油資源が豊富な西アジア（中東）地域です。' },
+            { id: 179, unit: '単元3：工業生産', q: '日本が輸出している金額が最も多い工業製品（分類）は何ですか。', choices: ['機械類（自動車など）', '衣類', '農作物', '木材'], ans: 0, exp: '自動車や集積回路などの機械類が最大の輸出品目です。' },
+            { id: 180, unit: '単元3：工業生産', q: '太陽光発電・風力発電・地熱発電・バイオマス発電のように、くり返し使える自然のエネルギーをまとめて何といいますか。', choices: ['再生可能エネルギー', '化石燃料', '原子力', '火力エネルギー'], ans: 0, exp: 'CO2を出さず枯渇しない自然エネルギーです。' },
+            { id: 181, unit: '単元3：工業生産', q: '伝統工芸品の「輪島塗」がつくられている都道府県はどこですか。（輪島市）', choices: ['石川県', '富山県', '福井県', '新潟県'], ans: 0, exp: '石川県輪島市はうるしぬりの輪島塗で有名です。' },
+            { id: 182, unit: '単元3：工業生産', q: '全国トップクラスの生産をほこる「めがねわく」で有名な市はどこですか。（福井県）', choices: ['鯖江市', '輪島市', '高岡市', '豊田市'], ans: 0, exp: '福井県鯖江市はめがねわくの生産で全国的に有名です。' },
+            { id: 183, unit: '単元3：工業生産', q: '伝統工芸品の「有田焼」がつくられている都道府県はどこですか。（有田町）', choices: ['佐賀県', '長崎県', '福岡県', '熊本県'], ans: 0, exp: '佐賀県有田町は美しい磁器の有田焼で有名です。' },
+            { id: 184, unit: '単元3：工業生産', q: '伝統工芸品の「高岡銅器」がつくられている都道府県はどこですか。（高岡市）', choices: ['富山県', '石川県', '福井県', '岐阜県'], ans: 0, exp: '富山県高岡市は銅器の伝統工芸で有名です。' },
+            { id: 185, unit: '単元3：工業生産', q: '伝統工芸品の「堺打刃物」がつくられている都道府県はどこですか。（堺市）', choices: ['大阪府', '兵庫県', '京都府', '奈良県'], ans: 0, exp: '大阪府堺市は高品質な包丁などの堺打刃物で有名です。' },
+            { id: 186, unit: '単元3：工業生産', q: '東京都大田区の中小工場がもつ、そこだけの特別な技術を何といいますか。', choices: ['オンリーワンの技術', '大量生産', '流れ作業', '現地生産'], ans: 0, exp: '高い専門技術が世界中のものづくりを支えています。' },
+            { id: 187, unit: '単元3：工業生産', q: '近くの工場どうしが得意な技術をもちより、協力して製品をつくることを何といいますか。', choices: ['仲間まわし', '地産地消', '輪作', '転作'], ans: 0, exp: '大田区などで見られる中小工場どうしの協力の仕組みです。' },
+            { id: 188, unit: '単元3：工業生産', q: '未来の人々の幸福のために、環境を大切にし、資源を使い切ってしまわない社会を何といいますか。', choices: ['持続可能な社会', '大量消費社会', '工業化社会', '高齢化社会'], ans: 0, exp: 'SDGsなどを通して持続可能な社会をめざしています。' },
+            { id: 189, unit: '単元3：思考力', q: '日本の大工業地帯の多くが、太平洋側の海岸ぞいに集まっている理由は何ですか。', choices: ['原料の輸入・製品の輸出に便利で、大都市にも近いから', '冬に雪が多いから', '山に囲まれて風が弱いから', '外国から遠いから'], ans: 0, exp: '港が近く貿易と消費地への輸送に便利なためです。' },
+            { id: 190, unit: '単元3：思考力', q: '工場数では「中小工場」が約98%なのに、生産額では「大工場」のほうがやや多いのはなぜですか。', choices: ['大工場は大型機械やロボットで高価な製品を大量生産しているから', '中小工場は何も作っていないから', '中小工場は外国にあるから', '大工場は働いている人が少ないから'], ans: 0, exp: '自動車などの大規模な大量生産が強みです。' },
+            { id: 191, unit: '単元3：思考力', q: '自動車工場の近くに部品をつくる「関連工場」がたくさん集まっている理由は何ですか。', choices: ['必要な部品をすぐ運べ、輸送の手間や費用を減らせるから', '同じ部品を10年分ためるため', '海の上にあるから', '作業員の住む家にするため'], ans: 0, exp: 'ジャスト・イン・タイムの生産を支えるためです。' },
+            { id: 192, unit: '単元3：思考力', q: '自動車工場のラインに異常を知らせる「アンドン」がある理由は何ですか。', choices: ['異常時すぐラインを止め、不良品を防ぎ高品質の車をつくるため', '音楽を流すため', '休憩時間を知らせるため', '電気を節約するため'], ans: 0, exp: '品質管理を徹底するための工夫です。' },
+            { id: 193, unit: '単元3：思考力', q: '日本の自動車会社が海外で車をつくる「現地生産」をすすめている理由は何ですか。', choices: ['輸送費用や時間を減らし、現地の好みに合った車を届けるため', '日本国内の車を減らすため', '外国の工場をつぶすため', '輸送船を増やすため'], ans: 0, exp: '貿易摩擦を避ける目的もあります。' },
+            { id: 194, unit: '単元3：思考力', q: '石油化学コンビナートでたくさんの工場がパイプラインで結ばれている理由は何ですか。', choices: ['原料を運ぶ手間や費用を省き、効率よく製品をつくるため', '雨水を流すため', '工場どうしで通話するため', '電気を送るため'], ans: 0, exp: 'むだなく石油をいろいろな製品に加工できます。' },
+            { id: 195, unit: '単元3：思考力', q: '現在の日本の貨物輸送で「自動車（トラック）」の輸送量が最も多い理由は何ですか。', choices: ['高速道路が発達し、ドアからドアへ直接時間を決めて運べるから', '船より一度にたくさん運べるから', '飛行機より速いから', 'ガソリンがいらないから'], ans: 0, exp: '小回りが利き、日時指定もしやすいのが強みです。' },
+            { id: 196, unit: '単元3：思考力', q: '日本にとって資源を輸入し工業製品を輸出する「貿易」が不可欠な理由は何ですか。', choices: ['資源や原料がとぼしく、加工して売ることでくらしを支えるから', '日本には米しかないから', 'すべての資源が国内で余っているから', '外国の製品を買わないため'], ans: 0, exp: '加工貿易が日本の経済を支えてきました。' },
+            { id: 197, unit: '単元3：思考力', q: '東京都大田区の中小工場で「仲間まわし」が行われている理由は何ですか。', choices: ['得意な技術をもちより、1工場ではできない高品質な部品をつくるため', '同じ仕事だけをするため', '工場の数を減らすため', '海外へ工場を移すため'], ans: 0, exp: '地域全体で高度な技術力を発揮しています。' },
+            { id: 198, unit: '単元3：思考力', q: '自動車会社が「電気自動車」や「燃料電池自動車」の開発に力を入れている理由は何ですか。', choices: ['CO2の排出を減らし、地球温暖化や大気おせんを防ぐため', 'ガソリンをもっとたくさん使うため', '車を重くするため', '値段を高くするため'], ans: 0, exp: '環境問題への対応が世界的に求められています。' },
 
-            // 単元4: 情報化した社会と産業の発展
-            { id: 'u4-1', unit: UNITS[3], level: 'easy',
-              q: 'テレビ・ラジオ・新聞のように、同じ情報を一度に多くの人に送る方法を何といいますか。',
-              choices: ['マスメディア', 'インターネット', 'SNS', 'POSシステム'], ans: 0,
-              exp: 'テレビは映像と音声、ラジオは音声のみ、新聞は文字と写真で情報を伝えるマスメディアです。' },
-            { id: 'u4-2', unit: UNITS[3], level: 'normal',
-              q: 'ニュース番組をつくる放送局で、自分の顔や姿を勝手に写真や映像にうつされたり使われたりしないよう、編集で気をつけている権利は何ですか。',
-              choices: ['肖像権', '著作権', '生存権', '選挙権'], ans: 0,
-              exp: 'たまたま映ってしまった人の顔など、肖像権に配慮して編集しています。' },
-            { id: 'u4-3', unit: UNITS[3], level: 'normal',
-              q: '事実とことなる報道や大げさな報道によって、不利益を受けたり心のいたみを受けたりすることを何といいますか。',
-              choices: ['報道被害', '情報モラル', 'フェイクニュース', '産業の空洞化'], ans: 0,
-              exp: '情報を送る側は公平・中立・客観的に伝え、受け取る側も自分で判断して生かすことが大切です。' },
-            { id: 'u4-4', unit: UNITS[3], level: 'normal',
-              q: '新聞社で働く人が小・中学校に出向いて出前授業を行うなど、教育に新聞を活用する取り組みをアルファベットで何といいますか。',
-              choices: ['NIE', 'ICT', 'GPS', 'POS'], ans: 0,
-              exp: 'NIE（Newspaper in Education）は、新聞を教育に活用する取り組みです。' },
-            { id: 'u4-5', unit: UNITS[3], level: 'easy',
-              q: 'コンビニエンスストアで、商品のバーコードをレジで読み取ることで売れた商品や数を自動的に記録・管理するシステムは何ですか。',
-              choices: ['POSシステム', 'GPSシステム', 'SNSシステム', 'AIシステム'], ans: 0,
-              exp: 'POSシステムで集められた販売データや天候・地域行事の情報をもとに、商品の発注や新商品の開発を行います。' },
-            { id: 'u4-6', unit: UNITS[3], level: 'normal',
-              q: 'コンビニエンスストアの本部が、配送トラックの現在地をパソコンの画面上で確認するために利用している仕組みは何ですか。',
-              choices: ['GPS（位置情報）', 'POSシステム', 'ICカード', 'コピー機'], ans: 0,
-              exp: 'GPSで位置情報を知ることで、決められた時間に商品をとどけたり、災害時に本部から指示を出したりできます。' },
-            { id: 'u4-7', unit: UNITS[3], level: 'normal',
-              q: '携帯電話やコンピューターなどの情報通信機器を使い、インターネットで通信や情報処理を行う技術をアルファベットで何といいますか。',
-              choices: ['ICT（情報通信技術）', 'JA', 'AI', 'NIE'], ans: 0,
-              exp: 'コンビニのマルチコピー機で住民票の写しを取得できるなど、ICTの活用でサービスが広がっています。' },
-            { id: 'u4-8', unit: UNITS[3], level: 'normal',
-              q: 'SNSなどで広まる、事実でないまちがった情報をカタカナで何といいますか。',
-              choices: ['フェイクニュース', 'マスメディア', 'デジタルニュース', 'データニュース'], ans: 0,
-              exp: 'インターネット上には必要ない情報や有害な情報、フェイクニュースもあるため注意が必要です。' },
-            { id: 'u4-9', unit: UNITS[3], level: 'normal',
-              q: 'メディアが伝える情報の中から自分に必要なものを選び出し、内容が正しいかどうか確認し活用する能力を何といいますか。',
-              choices: ['メディアリテラシー', '情報モラル', 'トレーサビリティ', '報道被害'], ans: 0,
-              exp: '情報社会で適切な活動を行うための態度やルールを「情報モラル」、情報を確かめて活用する力を「メディアリテラシー」といいます。' },
+            // 単元4：情報化した社会と産業の発展（199〜224）
+            { id: 199, unit: '単元4：情報化', q: '同じ情報を一度に多くの人に送る方法（テレビ・ラジオ・新聞など）をまとめて何といいますか。', choices: ['マスメディア', 'POSシステム', 'GPS', 'SNS'], ans: 0, exp: '多くの人に一斉に情報を届ける媒体です。' },
+            { id: 200, unit: '単元4：情報化', q: 'ニュース番組ができるまでの流れで、「情報収集」の次に行うことは何ですか。', choices: ['編集会議', '放送', '広告作成', '視聴率調査'], ans: 0, exp: '集めた情報から何を放送するか編集会議で決めます。' },
+            { id: 201, unit: '単元4：情報化', q: 'ニュース番組ができるまでの流れで、「原こう作成」の次に行うことは何ですか。', choices: ['映像の編集', '情報収集', '編集会議', '番組終了'], ans: 0, exp: '原こうに合わせて映像をわかりやすく編集します。' },
+            { id: 202, unit: '単元4：情報化', q: '自分の顔や姿を勝手に写真や映像にうつされたり使われたりすることを拒否する権利は何ですか。', choices: ['肖像権', '著作権', '報道被害', '社説'], ans: 0, exp: '肖像権やプライバシーを守る配慮が欠かせません。' },
+            { id: 203, unit: '単元4：情報化', q: '事実と異なる報道や大げさな報道で、不利益や心のいたみを受けることを何といいますか。', choices: ['報道被害', '情報モラル', 'メディアリテラシー', '社説'], ans: 0, exp: '正確な事実にもとづいた報道が求められます。' },
+            { id: 204, unit: '単元4：情報化', q: '新聞社の考えを伝える記事を何といいますか。', choices: ['社説', '天気予報', '広告', '番組表'], ans: 0, exp: '読者が自分の考えを深めるきっかけになります。' },
+            { id: 205, unit: '単元4：情報化', q: '教育に新聞を活用する取り組みをアルファベット3文字で何といいますか。', choices: ['NIE', 'POS', 'GPS', 'ICT'], ans: 0, exp: 'Newspaper in Educationの略です。' },
+            { id: 206, unit: '単元4：情報化', q: 'レジで商品のバーコードを読み取り、売れた商品や数を自動的に記録・管理するシステムを何といいますか。', choices: ['POSシステム', 'GPS', 'AI', 'NIE'], ans: 0, exp: 'コンビニなどの在庫管理や仕入れに活用されています。' },
+            { id: 207, unit: '単元4：情報化', q: 'コンビニのレジで使われる「POSシステム」は、商品の何という部分を読み取りますか。', choices: ['バーコード', '値段シール', '賞味期限', '商品名'], ans: 0, exp: 'バーコードを読み取って販売データを記録します。' },
+            { id: 208, unit: '単元4：情報化', q: 'GPSを利用して、トラックが今いる位置や目的地までのきょりを示す情報を何といいますか。', choices: ['位置情報', '個人情報', '天気情報', '販売情報'], ans: 0, exp: '効率的な配送ルートづくりに役立っています。' },
+            { id: 209, unit: '単元4：情報化', q: 'スマートフォンやカーナビで位置情報を調べるために利用する人工衛星のシステムは何ですか。', choices: ['GPS', 'POS', 'ICT', 'NIE'], ans: 0, exp: '宇宙の人工衛星からの電波で現在地を特定します。' },
+            { id: 210, unit: '単元4：情報化', q: '人間に代わって知的な活動を行うコンピューターの技術を何といいますか。', choices: ['人工知能（AI）', 'POSシステム', 'GPS', 'マスメディア'], ans: 0, exp: '医療や農業、工業など幅広い分野で活用が進んでいます。' },
+            { id: 211, unit: '単元4：情報化', q: '携帯電話やコンピューターを使ってインターネットで通信や情報処理を行う技術を何といいますか。', choices: ['情報通信技術（ICT）', 'NIE', '3R', 'SDGs'], ans: 0, exp: '学校や仕事など現代社会を支える技術です。' },
+            { id: 212, unit: '単元4：情報化', q: 'SNSなどで広まる、事実ではないまちがった情報を何といいますか。', choices: ['フェイクニュース', '社説', '速報', '天気予報'], ans: 0, exp: 'うその情報が拡散されないよう確認が大切です。' },
+            { id: 213, unit: '単元4：情報化', q: '情報の中から必要なものを選び出し、内容が正しいか確認し活用する能力を何といいますか。', choices: ['メディアリテラシー', '情報モラル', '人工知能', 'POS'], ans: 0, exp: '情報化社会を生きるうえで不可欠な力です。' },
+            { id: 214, unit: '単元4：情報化', q: '情報化した現代で適切な活動を行うための基本となる考え方や態度を何といいますか。', choices: ['情報モラル', 'メディアリテラシー', '報道被害', '社説'], ans: 0, exp: '相手を傷つけずルールを守って利用する姿勢です。' },
+            { id: 215, unit: '単元4：思考力', q: 'マスメディアが災害時などに大きな役割を果たす理由は何ですか。', choices: ['正確で最新の情報を、一度にたくさんの人へすばやく伝えられるから', '個人の日記を載せられるから', '広告だけを出せるから', '通信がいらないから'], ans: 0, exp: '多くの人の命を守るための情報源になります。' },
+            { id: 216, unit: '単元4：思考力', q: 'ニュース番組をつくる際、「情報収集」のあとに「編集会議」を開く理由は何ですか。', choices: ['重要なニュースを選び、偏りなく正確に視聴者へ伝えるため', '出演者の服を決めるため', '番組を早く終わらせるため', '広告を増やすため'], ans: 0, exp: '公平で正確な報道を行うための大切な工程です。' },
+            { id: 217, unit: '単元4：思考力', q: 'ニュースで人の顔や名前を出すときに「肖像権」に配慮する理由は何ですか。', choices: ['その人が不利益や心のいたみ（報道被害）を受けるのを防ぐため', '映像を明るくするため', '時間を短くするため', 'テレビを安くするため'], ans: 0, exp: '人権やプライバシーを守ることが大切です。' },
+            { id: 218, unit: '単元4：思考力', q: '新聞に「社説」がのせられている理由は何ですか。', choices: ['新聞社の考えを示し、読者が自分で考えるきっかけをつくるため', '広告を多くするため', '字を小さくするため', 'スポーツの結果だけ伝えるため'], ans: 0, exp: '事実報道とあわせて意見を示す役割があります。' },
+            { id: 219, unit: '単元4：思考力', q: 'コンビニで「POSシステム」を導入している理由は何ですか。', choices: ['売れた商品を正確に知り、品切れを防ぎ食品ロスも減らすため', 'レジを長く並ばせるため', '電気代を増やすため', '商品の数を減らすため'], ans: 0, exp: '効率的な仕入れと廃棄削減に役立っています。' },
+            { id: 220, unit: '単元4：思考力', q: '運送会社がトラックにGPSをつけ位置情報を活用する理由は何ですか。', choices: ['渋滞を避けて効率よく運び、到着時間を正確に知らせるため', '運転手を増やすため', 'トラックを重くするため', '道をまちがえるため'], ans: 0, exp: '物流の効率化とサービス向上につながります。' },
+            { id: 221, unit: '単元4：思考力', q: 'SNSなどで「フェイクニュース」が広まりやすい理由は何ですか。', choices: ['だれでも簡単に発信・拡散でき、確認せず広める人がいるから', '新聞社だけが発信しているから', 'テレビでしか見られないから', '文字が小さくて読めないから'], ans: 0, exp: '拡散する前に事実か確かめる習慣が大切です。' },
+            { id: 222, unit: '単元4：思考力', q: '「メディアリテラシー」が大切だと言われる理由は何ですか。', choices: ['正しい情報だけでなく、まちがいや偏った情報もあるため', '情報はすべて正しいから', 'インターネットがないから', '自分で考える必要がないから'], ans: 0, exp: '複数の情報源を比べるなどして見極めます。' },
+            { id: 223, unit: '単元4：思考力', q: 'インターネットで「情報モラル」を守らなければならない理由は何ですか。', choices: ['相手の顔が見えないため、人を傷つけたりトラブルになるのを防ぐため', '早く文字を打つため', 'お金をためるため', 'ゲームに勝つため'], ans: 0, exp: '画面の向こうにいる相手への思いやりが必要です。' },
+            { id: 224, unit: '単元4：思考力', q: '病院や工場でAIやICTの活用が進められている理由は何ですか。', choices: ['大量データをすばやく分析し、効率向上やミス防止につながるから', '人間の仕事をすべてなくすため', '紙の記録だけにするため', '通信を遅くするため'], ans: 0, exp: '人間の判断をサポートし、精度と効率を高めます。' },
 
-            // 単元5: わたしたちの生活と環境
-            { id: 'u5-1', unit: UNITS[4], level: 'easy',
-              q: '日本の国土面積のうち、森林がしめる割合（森林率）はおおよそ何％ですか。',
-              choices: ['約67％（約3分の2）', '約25％', '約45％', '約90％'], ans: 0,
-              exp: '日本の国土の約3分の2は森林であり、世界有数の森林国です。' },
-            { id: 'u5-2', unit: UNITS[4], level: 'easy',
-              q: '森林が雨水を土の中にためて、少しずつ川に流す働きは何と呼ばれていますか。',
-              choices: ['緑のダム', '白い砂浜', '赤い大地', '青い海'], ans: 0,
-              exp: '森林は水をたくわえる「緑のダム」の働きをして、洪水や土砂くずれを防ぎます。' },
-            { id: 'u5-3', unit: UNITS[4], level: 'normal',
-              q: '森林を育て守るため、木が混み合わないように一部を伐採して日光を地面に届かせる作業を何といいますか。',
-              choices: ['間伐（かんばつ）', '開拓', '干拓', '植林'], ans: 0,
-              exp: '苗木を植える「植林」と、木の間をすいて根を張らせる「間伐」などの手入れが大切です。' },
-            { id: 'u5-4', unit: UNITS[4], level: 'normal',
-              q: '地震や台風などの自然災害が起きたとき、危険な場所や避難場所を確認できる地図を何といいますか。',
-              choices: ['ハザードマップ', '天気図', '地形図', '路線図'], ans: 0,
-              exp: '日ごろからハザードマップで安全な避難経路を確認しておくことが防災につながります。' },
-            { id: 'u5-5', unit: UNITS[4], level: 'normal',
-              q: '高度経済成長期に熊本県の水俣湾周辺で発生した、メチル水銀が原因の公害病は何ですか。',
-              choices: ['水俣病', 'イタイイタイ病', '四日市ぜんそく', '光化学スモッグ'], ans: 0,
-              exp: '水俣病（熊本県）、イタイイタイ病（富山県）、四日市ぜんそく（三重県）は日本の代表的な公害病です。' },
-            { id: 'u5-6', unit: UNITS[4], level: 'normal',
-              q: '高度経済成長期に三重県四日市市で発生した、大気おせんによる公害病は何ですか。',
-              choices: ['四日市ぜんそく', '水俣病', 'イタイイタイ病', '花粉症'], ans: 0,
-              exp: '工場から出た亜硫酸ガスなどの排煙が大気をよごし、ぜんそくの被害が広がりました。' },
-            { id: 'u5-7', unit: UNITS[4], level: 'normal',
-              q: '高度経済成長期に富山県の神通川流域で発生した、カドミウムが原因の公害病は何ですか。',
-              choices: ['イタイイタイ病', '水俣病', '四日市ぜんそく', '光化学スモッグ'], ans: 0,
-              exp: '鉱山から流れ出たカドミウムが川や田を通して人体に入り、骨がもろくなる被害が出ました。' },
-            { id: 'u5-8', unit: UNITS[4], level: 'easy',
-              q: '太陽光・風力・水力・地熱・バイオマスなど、くり返し使える自然のエネルギーを何といいますか。',
-              choices: ['再生可能エネルギー', '化石燃料', '排気ガス', '産業廃棄物'], ans: 0,
-              exp: '二酸化炭素の排出が少なく、資源を使い切らない再生可能エネルギーの開発が進んでいます。' },
-            { id: 'u5-9', unit: UNITS[4], level: 'normal',
-              q: '未来に生きる人々の幸福のために、環境を大切にし、資源を使い切らないようにする社会を何といいますか。',
-              choices: ['持続可能な社会', '大量消費社会', '少子高齢化社会', '高度経済成長社会'], ans: 0,
-              exp: 'SDGsでも、地球環境を守りながら発展する「持続可能な社会」をめざしています。' },
-            { id: 'u5-10', unit: UNITS[4], level: 'easy',
-              q: '地球温暖化の原因とされ、石油や石炭などを燃やすと多く排出される温室効果ガスはどれですか。',
-              choices: ['二酸化炭素（CO2）', '酸素（O2）', '窒素（N2）', '水素（H2）'], ans: 0,
-              exp: '二酸化炭素を減らすため、節電や3R、エコカーの利用などの取り組みが行われています。' }
+            // 単元5：わたしたちの生活と環境（225〜268）
+            { id: 225, unit: '単元5：環境・防災', q: '地震・津波・台風・豪雨・火山ふんかなど、自然の力によって起こる大きな災害をまとめて何といいますか。', choices: ['自然災害', '公害', '大気おせん', '交通事故'], ans: 0, exp: '日本は自然災害が多い国のため日頃の備えが大切です。' },
+            { id: 226, unit: '単元5：環境・防災', q: '災害が起きたときに被害にあう恐れのある場所や、ひなん所の場所をまとめた地図を何といいますか。', choices: ['ハザードマップ', '地球儀', '白地図', '路線図'], ans: 0, exp: '防災マップとも呼ばれ、事前の確認に役立ちます。' },
+            { id: 227, unit: '単元5：環境・防災', q: '地震のゆれが来る前に、テレビやスマートフォンなどで危険を知らせる仕組みを何といいますか。', choices: ['緊急地震速報', '天気予報', 'ニュース速報', 'POSシステム'], ans: 0, exp: '大きなゆれが来る数秒前に身を守る行動をとれます。' },
+            { id: 228, unit: '単元5：環境・防災', q: '災害にそなえて、自分自身や家族の命を自分で守ることを何といいますか。', choices: ['自助', '共助', '公助', '備蓄'], ans: 0, exp: '家具の固定や備蓄など自分でできる備えが自助です。' },
+            { id: 229, unit: '単元5：環境・防災', q: '災害にそなえて、地域の人々と協力して助け合うことを何といいますか。', choices: ['自助', '共助', '公助', '避難指示'], ans: 1, exp: '地域の防災訓練や助け合いが共助です。' },
+            { id: 230, unit: '単元5：環境・防災', q: '災害が起きたとき、国や自治体が救助・支援を行うことを何といいますか。', choices: ['自助', '共助', '公助', '備蓄'], ans: 2, exp: '消防・警察・自衛隊や自治体の支援が公助です。' },
+            { id: 231, unit: '単元5：環境・防災', q: '地震などの災害時にそなえて、水や食料、懐中電灯などをあらかじめ準備しておくことを何といいますか。', choices: ['備蓄（びちく）', 'リサイクル', '転作', '輸出'], ans: 0, exp: '最低3日分〜1週間分の備蓄がすすめられています。' },
+            { id: 232, unit: '単元5：環境・防災', q: '大雨や台風のときに市町村から発表される「危ない地域から逃げてください」という情報を何といいますか。', choices: ['避難指示', '緊急地震速報', '天気予報', '注意報'], ans: 0, exp: '避難指示が出たらすみやかに安全な場所へ移動します。' },
+            { id: 233, unit: '単元5：環境・防災', q: '地震が起きたあと、津波の被害から命を守るためにすぐに逃げなければならない場所はどこですか。', choices: ['高台や津波避難ビル', '海岸の砂浜', '地下街', '川のそば'], ans: 0, exp: 'できるだけ高く遠い場所へすぐ避難することが重要です。' },
+            { id: 234, unit: '単元5：環境・防災', q: '日本の国土の面積にしめる森林のわりあいは、およそどれくらいですか。', choices: ['約3分の2（約67%）', '約4分の1', '約2分の1', '約10分の1'], ans: 0, exp: '日本は世界有数の森林大国です。' },
+            { id: 235, unit: '単元5：環境・防災', q: '人が苗木を植えて育てたスギやヒノキなどの森林を何といいますか。', choices: ['人工林', '天然林', '国立公園', '原生林'], ans: 0, exp: '日本の森林の約4割が人工林です。' },
+            { id: 236, unit: '単元5：環境・防災', q: '人が苗木を植えて育てる「人工林」は、日本の森林の約何割をしめますか。', choices: ['約4割', '約1割', '約8割', '約9割'], ans: 0, exp: 'スギやヒノキなどの人工林が約4割を占めています。' },
+            { id: 237, unit: '単元5：環境・防災', q: '人の手を加えずに自然に育ったブナなどの森林を何といいますか。', choices: ['天然林（自然林）', '人工林', '畑', '果樹園'], ans: 0, exp: '白神山地のブナ林などが代表的な天然林です。' },
+            { id: 238, unit: '単元5：環境・防災', q: '木が育つように、森林の一部の木を切って日当たりをよくする作業を何といいますか。', choices: ['間伐（かんばつ）', '植林', '伐採', '転作'], ans: 0, exp: '間伐をすることで残った木がじょうぶに育ちます。' },
+            { id: 239, unit: '単元5：環境・防災', q: '森林を伐採したあと、新しい苗木を植えて森を再生する作業を何といいますか。', choices: ['植林', '間伐', '耕地整理', '中干し'], ans: 0, exp: '木を切って植えるサイクルで森が守られます。' },
+            { id: 240, unit: '単元5：環境・防災', q: '森林の土に雨水をたくわえ、洪水や土砂くずれを防ぐ働きを「みどりの何」といいますか。', choices: ['みどりのダム', 'みどりの風', 'みどりの壁', 'みどりの海'], ans: 0, exp: '土がスポンジのように雨水をたくわえます。' },
+            { id: 241, unit: '単元5：環境・防災', q: '日本の林業がかかえている、人が減り年齢が高くなっている問題を何といいますか。', choices: ['林業の担い手不足（高齢化）', '森林の減少', '雨の減少', '輸入の減少'], ans: 0, exp: '後継者不足により手入れが行き届かない森が増えています。' },
+            { id: 242, unit: '単元5：環境・防災', q: '日本の木材自給率を上げるために、国内で育った木材を積極的に使う取り組みを何といいますか。', choices: ['国産材の利用', '輸入材の拡大', '森林伐採禁止', '紙の節約'], ans: 0, exp: '国産材を使うことで日本の森と林業が元気になります。' },
+            { id: 243, unit: '単元5：環境・防災', q: '工場の煙や自動車の排気ガスなどで空気がよごれ、健康に被害が出る問題を何といいますか。', choices: ['大気おせん', '水質おせん', '酸性雨', '地球温暖化'], ans: 0, exp: '四大公害病など深刻な被害が出た歴史があります。' },
+            { id: 244, unit: '単元5：環境・防災', q: '工場などから出た有害物質が川や海に流れ込み、水や魚がよごれてしまう問題を何といいますか。', choices: ['水質おせん（水質汚濁）', '大気おせん', '赤潮', 'ヒートアイランド'], ans: 0, exp: '排水処理施設の整備などにより改善が進められました。' },
+            { id: 245, unit: '単元5：環境・防災', q: '公害が深刻になったことを受け、1967年に日本でつくられた法律は何ですか。', choices: ['公害対策基本法', '食品ロス削減法', '森林法', '情報モラル法'], ans: 0, exp: '人々の健康と自然環境を守るために制定されました。' },
+            { id: 246, unit: '単元5：環境・防災', q: '二酸化炭素などの温室効果ガスが増え、地球全体の気温が少しずつ上がっていく現象を何といいますか。', choices: ['地球温暖化', '酸性雨', 'フェーン現象', '異常気象'], ans: 0, exp: '世界全体でCO2削減に取り組む必要があります。' },
+            { id: 247, unit: '単元5：環境・防災', q: '地球温暖化の原因となる、工場や自動車から排出される代表的な気体は何ですか。', choices: ['二酸化炭素', '酸素', '窒素', '水素'], ans: 0, exp: '化石燃料を燃やすと二酸化炭素が発生します。' },
+            { id: 248, unit: '単元5：環境・防災', q: '工場や自動車から出る排気ガスなどが原因で、雨が強い酸性になってふってくる現象を何といいますか。', choices: ['酸性雨', '梅雨', 'ゲリラ豪雨', 'ひょう'], ans: 0, exp: '森林の木を枯らしたり建物や湖に影響を与えたりします。' },
+            { id: 249, unit: '単元5：環境・防災', q: '石油・石炭・天然ガスなど、大昔の生物の死がいが変化してできた限りある燃料を何といいますか。', choices: ['化石燃料', '再生可能エネルギー', 'バイオマス', '地熱'], ans: 0, exp: 'いずれ枯渇し、燃やすとCO2が出るのが課題です。' },
+            { id: 250, unit: '単元5：環境・防災', q: 'プラスチックごみが海に流れ出し、細かく砕けて5mm以下になったごみを何といいますか。', choices: ['マイクロプラスチック', '食品ロス', '産業廃棄物', '生ごみ'], ans: 0, exp: '海の生き物への悪影響が世界的な問題になっています。' },
+            { id: 251, unit: '単元5：環境・防災', q: 'ごみを減らすための3Rのうち、「ごみの量を減らす」取り組みを何といいますか。', choices: ['リデュース', 'リユース', 'リサイクル', 'リターン'], ans: 0, exp: 'マイバッグの持参などがリデュースにあたります。' },
+            { id: 252, unit: '単元5：環境・防災', q: 'ごみを減らすための3Rのうち、「ものをくり返し使う」取り組みを何といいますか。', choices: ['リデュース', 'リユース', 'リサイクル', 'リフォーム'], ans: 1, exp: 'おさがりの服や空きびんの再利用などがリユースです。' },
+            { id: 253, unit: '単元5：環境・防災', q: 'ごみを減らすための3Rのうち、「ごみを資源として再生利用する」取り組みを何といいますか。', choices: ['リデュース', 'リユース', 'リサイクル', 'リメイク'], ans: 2, exp: '分別して新しい製品に生まれ変わらせるのがリサイクルです。' },
+            { id: 254, unit: '単元5：環境・防災', q: 'ペットボトルを回収して新しい資源に生まれ変わらせる活動は3Rのどれですか。', choices: ['リデュース', 'リユース', 'リサイクル', 'リターン'], ans: 2, exp: '再資源化する取り組みがリサイクルです。' },
+            { id: 255, unit: '単元5：環境・防災', q: '家庭から出た生活排水をきれいにしてから川や海へ流す施設を何といいますか。', choices: ['下水処理場', '排水機場', '検疫所', '清掃工場'], ans: 0, exp: '微生物の働きなどで水をきれいにして放流します。' },
+            { id: 256, unit: '単元5：環境・防災', q: '二酸化炭素の排出を実質ゼロにする社会をめざす動きを何といいますか。', choices: ['脱炭素社会', '化石燃料社会', '大量消費社会', '高齢化社会'], ans: 0, exp: 'カーボンニュートラルとも呼ばれます。' },
+            { id: 257, unit: '単元5：環境・防災', q: '2015年の国連サミットで採択された「持続可能な開発目標」をアルファベットで何といいますか。', choices: ['SDGs', 'NIE', 'ICT', 'POS'], ans: 0, exp: '2030年までに世界全体で達成をめざす17の目標です。' },
+            { id: 258, unit: '単元5：環境・防災', q: '省エネ性能が高い家電製品や、環境に配慮した製品につけられる環境マークは何ですか。', choices: ['エコマーク', 'JASマーク', 'JISマーク', '安全マーク'], ans: 0, exp: '環境保全に役立つ商品につけられる目印です。' },
+            { id: 259, unit: '単元5：思考力', q: '地域ごとに「ハザードマップ」がつくられ配られている理由は何ですか。', choices: ['事前に危険な場所やひなん所を知り、すぐ行動できるようにするため', '観光客を呼ぶため', '道路を広くするため', '天気予報を見ないため'], ans: 0, exp: '自分の命を守るための大切な情報です。' },
+            { id: 260, unit: '単元5：思考力', q: '災害時、「公助」だけでなく「自助」や「共助」が大切だと言われる理由は何ですか。', choices: ['大きな災害では公助がすぐ届かないことがあり、助け合いが被害を減らすから', '国や自治体は助けてくれないから', '自分だけが助かればよいから', '備蓄がいらなくなるから'], ans: 0, exp: '自助・共助・公助の組み合わせが命を守ります。' },
+            { id: 261, unit: '単元5：思考力', q: '日本の森林で「間伐」を行う理由は何ですか。', choices: ['残った木に日光や栄養を届け、土砂くずれを防ぐ強い森にするため', '森の動物を追い出すため', '木を小さくするため', '雨水をすべて流すため'], ans: 0, exp: '手入れされた森は災害に強くなります。' },
+            { id: 262, unit: '単元5：思考力', q: '森林が「みどりのダム」と呼ばれている理由は何ですか。', choices: ['やわらかい土が雨水をたくわえ、洪水や水不足を防ぐから', 'コンクリートでできているから', '魚を育てているから', '電気をたくさんつくるから'], ans: 0, exp: '保水力によって川の水量を安定させます。' },
+            { id: 263, unit: '単元5：思考力', q: '日本の木材自給率を上げるため「国産材の利用」がすすめられている理由は何ですか。', choices: ['運ぶエネルギーを減らせ、日本の森が適切に手入れされ林業も元気になるから', '日本の木は外国の木より柔らかいから', '森をすべて畑にするため', '輸入が禁止されたから'], ans: 0, exp: '環境と地域産業の両方を守る取り組みです。' },
+            { id: 264, unit: '単元5：思考力', q: '1967年に「公害対策基本法」がつくられた理由は何ですか。', choices: ['大気おせん・水質おせんが深刻になり、健康や自然環境に大きな被害が出たため', '工場をもっと増やすため', 'ごみを海に捨てるため', '自動車を増やすため'], ans: 0, exp: '公害を防止するための法整備が進みました。' },
+            { id: 265, unit: '単元5：思考力', q: '地球温暖化を防ぐために二酸化炭素を減らさなければならない理由は何ですか。', choices: ['海面上昇や異常気象・熱中症が増え、くらしや生き物に影響が出るから', '地球がどんどん冷えるから', '雪が毎日降るようになるから', '酸素が増えすぎるから'], ans: 0, exp: '未来の地球環境を守るための急務です。' },
+            { id: 266, unit: '単元5：思考力', q: 'ごみを減らす「3R」の取り組みが大切な理由は何ですか。', choices: ['埋め立て地の不足を防ぎ、資源を大切にし、燃やす際のCO2を減らすため', 'ごみを毎日増やすため', '買い物をしないため', '工場を止めるため'], ans: 0, exp: '循環型社会をつくるための基本行動です。' },
+            { id: 267, unit: '単元5：思考力', q: '「マイクロプラスチック」が大きな問題になっている理由は何ですか。', choices: ['海の生き物が誤って食べ、生き物や人間の健康に影響する心配があるから', '海の水がきれいになるから', '魚がたくさん増えるから', 'すぐ土にかえるから'], ans: 0, exp: 'プラスチックごみの削減が世界中で求められています。' },
+            { id: 268, unit: '単元5：思考力', q: '世界全体で「SDGs」を達成しようと取り組んでいる理由は何ですか。', choices: ['環境や貧困などの課題を解決し、未来の人々も幸せにくらせる社会をつくるため', '一つの国だけが豊かになるため', '資源を使い切るため', '今の便利さだけを求めるため'], ans: 0, exp: 'だれ一人取り残さない持続可能な社会をめざします。' }
         ];
 
         // ============================================================
-        // 5. 状態管理（セーブデータ）
+        // 3. 状態管理（セーブデータ）
         // ============================================================
         let saveData = {
-            cleared: {}, // { "prefId": { normal: false } }
-            items: [],   // [prefId, ...]
-            weakIds: [], // [quizId, ...]
-            usedIds: [], // 出題済み問題ID（全問出題でリセットしてループ）
+            cleared: {},
+            items: [],
+            weakIds: [],
+            usedIds: [],
+            missCounts: {},
             maouCleared: false,
             lastSaved: null
         };
@@ -850,8 +717,28 @@
         let lives = 3;
         const maxLives = 3;
         let answered = false;
-        let currentCorrectIndex = 0; // シャッフル後の正解インデックス
+        let currentCorrectIndex = 0;
 
+        function alertMsg(text) {
+            const modal = document.getElementById('modal-msg');
+            const msgEl = document.getElementById('modal-msg-text');
+            if (modal && msgEl) {
+                msgEl.textContent = text;
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            }
+        }
+        function closeModal() {
+            const modal = document.getElementById('modal-msg');
+            if (modal) {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
+        }
+        function startGame() {
+            renderMap();
+            showScreen('screen-map');
+        }
         function loadSaveData() {
             try {
                 const raw = localStorage.getItem('social_rpg_save_v1');
@@ -863,107 +750,80 @@
                             items: Array.isArray(parsed.items) ? parsed.items : [],
                             weakIds: Array.isArray(parsed.weakIds) ? parsed.weakIds : [],
                             usedIds: Array.isArray(parsed.usedIds) ? parsed.usedIds : [],
+                            missCounts: (parsed.missCounts && typeof parsed.missCounts === 'object') ? parsed.missCounts : {},
                             maouCleared: !!parsed.maouCleared,
                             lastSaved: parsed.lastSaved || null
                         };
                         const badge = document.getElementById('save-status-badge');
-                        if (badge && saveData.lastSaved) {
-                            badge.textContent = `💾 保存済 ${saveData.lastSaved}`;
-                        }
+                        if (badge && saveData.lastSaved) badge.textContent = `💾 保存済 ${saveData.lastSaved}`;
                     }
                 }
             } catch (e) {}
             updateHeader();
         }
-
         function persistSaveData() {
             try {
                 const now = new Date();
-                const hh = String(now.getHours()).padStart(2, '0');
-                const mm = String(now.getMinutes()).padStart(2, '0');
-                saveData.lastSaved = `${hh}:${mm}`;
+                saveData.lastSaved = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
                 localStorage.setItem('social_rpg_save_v1', JSON.stringify(saveData));
                 const badge = document.getElementById('save-status-badge');
                 if (badge) badge.textContent = `💾 保存済 ${saveData.lastSaved}`;
             } catch (e) {}
             updateHeader();
         }
-
         function getClearedPrefCount() {
-            return PREFECTURES.filter(p => {
-                const c = saveData.cleared[p.id];
-                return c && c.normal;
-            }).length;
+            return PREFECTURES.filter(p => saveData.cleared[p.id] && saveData.cleared[p.id].normal).length;
         }
-
         function updateHeader() {
             const clearedPrefs = getClearedPrefCount();
             document.getElementById('header-cleared-count').textContent = clearedPrefs;
             document.getElementById('header-item-count').textContent = saveData.items.length;
             document.getElementById('header-weak-count').textContent = saveData.weakIds.length;
-
-            // 47都道府県制覇で魔王城ボタンを解放
+            document.getElementById('header-total-q').textContent = QUIZ_DATA.length;
             const maouBtn = document.getElementById('btn-maou-castle');
             if (maouBtn) {
                 if (clearedPrefs === 47) maouBtn.classList.remove('hidden');
                 else maouBtn.classList.add('hidden');
             }
         }
-
-        // ============================================================
-        // 6. 画面切り替え＆マップ描画
-        // ============================================================
         function showScreen(id) {
             document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
             const target = document.getElementById(id);
             if (target) target.classList.add('active');
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
-
         function renderMap() {
             const grid = document.getElementById('japan-map-grid');
             grid.innerHTML = '<div class="okinawa-frame"></div>';
-
             PREFECTURES.forEach(pref => {
                 const btn = document.createElement('button');
                 const c = saveData.cleared[pref.id] || {};
                 const isCleared = !!c.normal;
                 const isOwned = isCleared || saveData.items.includes(pref.id);
-
-                btn.className = `map-pref-btn ${isCleared ? 'cleared-all' : ''}`;
+                const isTiny = pref.w === 1 && pref.h === 1;
+                const isCompactRow = !isTiny && pref.h === 1;
+                btn.className = `map-pref-btn ${isCleared ? 'cleared-all' : ''} ${isTiny ? 'tiny-cell' : isCompactRow ? 'compact-row' : ''}`.trim();
                 btn.style.gridColumn = `${pref.x} / span ${pref.w}`;
                 btn.style.gridRow = `${pref.y} / span ${pref.h}`;
                 btn.title = isOwned ? `${pref.name}（名産品：${pref.item}）` : `${pref.name}（名産品：？？？ ）`;
-
                 const shortName = pref.name.replace(/(都|府|県)$/, '');
-                btn.innerHTML = `
-                    <span class="text-sm leading-none">${isOwned ? pref.icon : '❓'}</span>
-                    <span class="pref-label mt-0.5">${shortName}</span>
-                `;
+                btn.innerHTML = `<span class="pref-icon text-sm">${isOwned ? pref.icon : '❓'}</span><span class="pref-label ${isCompactRow || isTiny ? '' : 'mt-0.5'}">${shortName}</span>`;
                 btn.addEventListener('click', () => openStage(pref));
                 grid.appendChild(btn);
             });
             updateHeader();
         }
-
         function openStage(pref) {
             currentPref = pref;
             const c = saveData.cleared[pref.id] || {};
             const isOwned = !!c.normal || saveData.items.includes(pref.id);
-
             document.getElementById('stage-region').textContent = `${pref.region}地方`;
             document.getElementById('stage-pref-name').textContent = pref.name;
             document.getElementById('stage-item-icon').textContent = isOwned ? pref.icon : '❓';
             document.getElementById('stage-item-name').textContent = isOwned ? `名産: ${pref.item}` : '名産: ？？？';
-
             document.getElementById('badge-normal').textContent = c.normal ? '★ 制覇済み' : '未制覇';
-
             showScreen('screen-stage');
         }
-
-        // ============================================================
-        // 7. クイズ実行ロジック
-        // ============================================================
         function shuffle(arr) {
             const copy = [...arr];
             for (let i = copy.length - 1; i > 0; i--) {
@@ -972,32 +832,25 @@
             }
             return copy;
         }
-
         function drawQuestions(pool, count) {
             const poolIds = pool.map(q => q.id);
             let available = pool.filter(q => !saveData.usedIds.includes(q.id));
-
             const picked = [];
             if (available.length >= count) {
                 picked.push(...shuffle(available).slice(0, count));
             } else {
                 picked.push(...shuffle(available));
                 saveData.usedIds = saveData.usedIds.filter(id => !poolIds.includes(id));
-
                 const pickedIds = picked.map(q => q.id);
                 const refill = shuffle(pool.filter(q => !pickedIds.includes(q.id)));
                 picked.push(...refill.slice(0, count - picked.length));
             }
-
             picked.forEach(q => {
-                if (!saveData.usedIds.includes(q.id)) {
-                    saveData.usedIds.push(q.id);
-                }
+                if (!saveData.usedIds.includes(q.id)) saveData.usedIds.push(q.id);
             });
             persistSaveData();
             return shuffle(picked);
         }
-
         function startQuiz() {
             isWeakMode = false;
             isMaouMode = false;
@@ -1008,19 +861,27 @@
             showScreen('screen-quiz');
             renderQuestion();
         }
-
         function startMaouStage() {
             isWeakMode = false;
             isMaouMode = true;
             currentPref = null;
             lives = maxLives;
-            quizList = drawQuestions(QUIZ_DATA, 20);
+            // 間違えた回数が多い問題を優先的にピックアップ（同数はランダム）
+            const count = 20;
+            const missed = shuffle(QUIZ_DATA.filter(q => (saveData.missCounts[q.id] || 0) > 0))
+                .sort((a, b) => (saveData.missCounts[b.id] || 0) - (saveData.missCounts[a.id] || 0));
+            const picked = missed.slice(0, count);
+            if (picked.length < count) {
+                const pickedIds = picked.map(q => q.id);
+                const remainingPool = QUIZ_DATA.filter(q => !pickedIds.includes(q.id));
+                picked.push(...drawQuestions(remainingPool, count - picked.length));
+            }
+            quizList = shuffle(picked);
             quizIndex = 0;
             score = 0;
             showScreen('screen-quiz');
             renderQuestion();
         }
-
         function openWeakMode() {
             if (saveData.weakIds.length === 0) {
                 alertMsg('現在は苦手な問題がありません！素晴らしいです！');
@@ -1031,27 +892,25 @@
             currentPref = null;
             lives = maxLives;
             quizList = shuffle(QUIZ_DATA.filter(q => saveData.weakIds.includes(q.id))).slice(0, 10);
+            if (quizList.length === 0) {
+                alertMsg('現在、出題できる苦手な問題がありません。');
+                return;
+            }
             quizIndex = 0;
             score = 0;
             showScreen('screen-quiz');
             renderQuestion();
         }
-
         function updateBattleHUD() {
             const hearts = '❤️'.repeat(Math.max(0, lives)) + '🖤'.repeat(Math.max(0, maxLives - lives));
             const lifeEl = document.getElementById('quiz-life-label');
             if (lifeEl) lifeEl.textContent = hearts;
-
             const partyMembers = [
-                { icon: '🥷', title: '勇者' },
-                { icon: '🐶', title: '犬' },
-                { icon: '🦅', title: '鷲' },
-                { icon: '🦁', title: 'ライオン' },
-                { icon: '🐊', title: 'ワニ' },
-                { icon: '🐉', title: 'ドラゴン' }
+                { icon: '🥷', title: '勇者' }, { icon: '🐶', title: '犬' },
+                { icon: '🦅', title: '鷲' }, { icon: '🦁', title: 'ライオン' },
+                { icon: '🐊', title: 'ワニ' }, { icon: '🐉', title: 'ドラゴン' }
             ];
-            const clearedCount = getClearedPrefCount();
-            const partySize = Math.min(partyMembers.length, 1 + Math.floor(clearedCount / 10));
+            const partySize = Math.min(partyMembers.length, 1 + Math.floor(getClearedPrefCount() / 10));
             const partyEl = document.getElementById('battle-party');
             if (partyEl) {
                 partyEl.innerHTML = partyMembers.slice(0, partySize).map((m, i) => {
@@ -1059,45 +918,25 @@
                     return `<span class="${sizeClass} leading-none select-none" title="${m.title}">${m.icon}</span>`;
                 }).join('');
             }
-
             const enemyMonsters = ['👾', '🐙', '🐸', '🦇', '👻', '🐝', '🐢', '🦀', '🐌', '🦑', '🍄', '🦖', '🐞', '🦎', '🐡'];
-            const enemyIcon = isMaouMode
-                ? '👹'
-                : isWeakMode
-                    ? '👻'
-                    : (currentPref ? enemyMonsters[currentPref.id % enemyMonsters.length] : '👾');
-            const enemyName = isMaouMode ? 'まおう' : isWeakMode ? 'にがてゴースト' : (currentPref ? `${currentPref.name}のぬし` : 'モンスター');
-
-            document.getElementById('battle-enemy-icon').textContent = enemyIcon;
-            document.getElementById('battle-enemy-name').textContent = enemyName;
+            document.getElementById('battle-enemy-icon').textContent = isMaouMode ? '👹' : isWeakMode ? '👻' : (currentPref ? enemyMonsters[currentPref.id % enemyMonsters.length] : '👾');
+            document.getElementById('battle-enemy-name').textContent = isMaouMode ? 'まおう' : isWeakMode ? 'にがてゴースト' : (currentPref ? `${currentPref.name}のぬし` : 'モンスター');
         }
-
         function renderQuestion() {
             answered = false;
             const q = quizList[quizIndex];
-            document.getElementById('quiz-title-label').textContent = isMaouMode
-                ? '🏰 魔王城 総合テスト'
-                : isWeakMode
-                    ? '苦手克服モード'
-                    : currentPref.name;
+            document.getElementById('quiz-title-label').textContent = isMaouMode ? '🏰 魔王城 総合テスト' : isWeakMode ? '苦手克服モード' : currentPref.name;
             document.getElementById('quiz-unit-label').textContent = q.unit;
             document.getElementById('quiz-progress-label').textContent = `第 ${quizIndex + 1} / ${quizList.length} 問`;
             document.getElementById('quiz-question-text').textContent = q.q;
-
             updateBattleHUD();
             const fx = document.getElementById('battle-fx');
             if (fx) fx.style.opacity = '0';
-
-            const feedback = document.getElementById('quiz-feedback');
-            feedback.classList.add('hidden');
-
+            document.getElementById('quiz-feedback').classList.add('hidden');
             const choicesEl = document.getElementById('quiz-choices');
             choicesEl.innerHTML = '';
-            const shuffledChoices = shuffle(
-                q.choices.map((text, originalIdx) => ({ text, isCorrect: originalIdx === q.ans }))
-            );
+            const shuffledChoices = shuffle(q.choices.map((text, originalIdx) => ({ text, isCorrect: originalIdx === q.ans })));
             currentCorrectIndex = shuffledChoices.findIndex(c => c.isCorrect);
-
             shuffledChoices.forEach((choice, idx) => {
                 const btn = document.createElement('button');
                 btn.className = 'dq-btn p-3 sm:p-4 text-left text-sm sm:text-base flex items-start gap-2';
@@ -1106,102 +945,67 @@
                 choicesEl.appendChild(btn);
             });
         }
-
         function selectAnswer(idx) {
             if (answered) return;
             answered = true;
             const q = quizList[quizIndex];
             const isCorrect = idx === currentCorrectIndex;
-            const buttons = document.querySelectorAll('#quiz-choices button');
-
-            buttons.forEach((btn, i) => {
+            document.querySelectorAll('#quiz-choices button').forEach((btn, i) => {
                 btn.disabled = true;
-                if (i === currentCorrectIndex) {
-                    btn.classList.add('!bg-green-800', '!border-green-300');
-                } else if (i === idx && !isCorrect) {
-                    btn.classList.add('!bg-red-900', '!border-red-300');
-                }
+                if (i === currentCorrectIndex) btn.classList.add('!bg-green-800', '!border-green-300');
+                else if (i === idx && !isCorrect) btn.classList.add('!bg-red-900', '!border-red-300');
             });
-
             const feedback = document.getElementById('quiz-feedback');
             const status = document.getElementById('feedback-status');
-            const exp = document.getElementById('feedback-explanation');
             const enemyEl = document.getElementById('battle-enemy');
             const partyEl = document.getElementById('battle-party');
             const fxEl = document.getElementById('battle-fx');
-
             feedback.classList.remove('hidden', 'border-green-400', 'bg-green-950/60', 'border-red-400', 'bg-red-950/60');
-
             if (isCorrect) {
                 score++;
                 feedback.classList.add('border-green-400', 'bg-green-950/60');
                 status.textContent = '⭕ 正解！モンスターにダメージ！';
                 status.className = 'font-rpg text-lg text-green-300';
                 saveData.weakIds = saveData.weakIds.filter(id => id !== q.id);
-
                 partyEl.classList.add('anim-attack-left');
                 enemyEl.classList.add('anim-hit');
                 fxEl.textContent = '⚔️ HIT!';
                 fxEl.className = 'relative z-20 font-rpg text-xl sm:text-2xl font-bold text-yellow-300 drop-shadow-[0_2px_2px_rgba(0,0,0,0.9)] transition-opacity duration-200 mb-8';
                 fxEl.style.opacity = '1';
-                setTimeout(() => {
-                    partyEl.classList.remove('anim-attack-left');
-                    enemyEl.classList.remove('anim-hit');
-                }, 380);
+                setTimeout(() => { partyEl.classList.remove('anim-attack-left'); enemyEl.classList.remove('anim-hit'); }, 380);
             } else {
                 lives = Math.max(0, lives - 1);
                 feedback.classList.add('border-red-400', 'bg-red-950/60');
                 status.textContent = `❌ 不正解（正解は「${q.choices[q.ans]}」）ライフが1減った！`;
                 status.className = 'font-rpg text-lg text-red-300';
-                if (!saveData.weakIds.includes(q.id)) {
-                    saveData.weakIds.push(q.id);
-                }
-
+                if (!saveData.weakIds.includes(q.id)) saveData.weakIds.push(q.id);
+                saveData.missCounts[q.id] = (saveData.missCounts[q.id] || 0) + 1;
                 enemyEl.classList.add('anim-attack-right');
                 partyEl.classList.add('anim-hit');
                 fxEl.textContent = '💔 -1';
                 fxEl.className = 'relative z-20 font-rpg text-xl sm:text-2xl font-bold text-red-400 drop-shadow-[0_2px_2px_rgba(0,0,0,0.9)] transition-opacity duration-200 mb-8';
                 fxEl.style.opacity = '1';
-                setTimeout(() => {
-                    enemyEl.classList.remove('anim-attack-right');
-                    partyEl.classList.remove('anim-hit');
-                }, 380);
+                setTimeout(() => { enemyEl.classList.remove('anim-attack-right'); partyEl.classList.remove('anim-hit'); }, 380);
             }
             updateBattleHUD();
             persistSaveData();
-            exp.textContent = `【解説】${q.exp}`;
+            document.getElementById('feedback-explanation').textContent = `【解説】${q.exp}`;
         }
-
         function nextQuestion() {
-            if (lives <= 0) {
-                finishQuiz();
-                return;
-            }
+            if (lives <= 0) { finishQuiz(); return; }
             quizIndex++;
-            if (quizIndex < quizList.length) {
-                renderQuestion();
-            } else {
-                finishQuiz();
-            }
+            if (quizIndex < quizList.length) renderQuestion();
+            else finishQuiz();
         }
-
         function finishQuiz() {
-            const total = quizList.length;
             const isWin = lives > 0;
-            document.getElementById('result-title').textContent = isMaouMode
-                ? '🏰 魔王城 結果'
-                : isWeakMode
-                    ? '苦手克服 結果'
-                    : `${currentPref.name} 結果`;
-            document.getElementById('result-score').textContent = `${score} / ${total} 問正解（残り❤️×${lives}）`;
-
+            document.getElementById('result-title').textContent = isMaouMode ? '🏰 魔王城 結果' : isWeakMode ? '苦手克服 結果' : `${currentPref.name} 結果`;
+            document.getElementById('result-score').textContent = `${score} / ${quizList.length} 問正解（残り❤️×${lives}）`;
             const rewardBox = document.getElementById('result-reward');
             rewardBox.classList.add('hidden');
-
             if (isMaouMode) {
                 if (isWin) {
-                    saveData.maouCleared = true;
-                    persistSaveData();
+                    saveData.maouCleared = true; persistSaveData();
                     rewardBox.classList.remove('hidden');
                     document.getElementById('reward-icon').textContent = '👑';
                     document.getElementById('reward-name').textContent = '魔王城 制覇！';
@@ -1211,17 +1015,11 @@
                 }
             } else if (isWin) {
                 if (!isWeakMode && currentPref) {
-                    if (!saveData.cleared[currentPref.id]) {
-                        saveData.cleared[currentPref.id] = { normal: false };
-                    }
+                    if (!saveData.cleared[currentPref.id]) saveData.cleared[currentPref.id] = { normal: false };
                     saveData.cleared[currentPref.id].normal = true;
-
                     const isNewItem = !saveData.items.includes(currentPref.id);
-                    if (isNewItem) {
-                        saveData.items.push(currentPref.id);
-                    }
+                    if (isNewItem) saveData.items.push(currentPref.id);
                     persistSaveData();
-
                     if (isNewItem) {
                         rewardBox.classList.remove('hidden');
                         document.getElementById('reward-icon').textContent = currentPref.icon;
@@ -1236,38 +1034,22 @@
             } else {
                 document.getElementById('result-message').textContent = 'ライフがなくなってしまった……。間違えた問題は「苦手克服モード」に登録されたので復習して再挑戦しよう！';
             }
-
             renderMap();
             showScreen('screen-result');
         }
-
-        // ============================================================
-        // 8. 名産品コレクション図鑑
-        // ============================================================
         function openCollection() {
             const grid = document.getElementById('collection-grid');
             grid.innerHTML = '';
             PREFECTURES.forEach(pref => {
                 const owned = saveData.items.includes(pref.id);
                 const card = document.createElement('div');
-                card.className = `border-2 rounded p-2 text-center ${
-                    owned ? 'bg-gray-900 border-yellow-400' : 'bg-gray-950 border-gray-700 opacity-60'
-                }`;
-                card.innerHTML = `
-                    <div class="text-2xl">${owned ? pref.icon : '❓'}</div>
-                    <div class="text-xs font-bold mt-1 text-white">${pref.name}</div>
-                    <div class="text-[11px] ${owned ? 'text-yellow-300' : 'text-gray-500'}">${owned ? pref.item : '未獲得'}</div>
-                `;
+                card.className = `border-2 rounded p-2 text-center ${owned ? 'bg-gray-900 border-yellow-400' : 'bg-gray-950 border-gray-700 opacity-60'}`;
+                card.innerHTML = `<div class="text-2xl">${owned ? pref.icon : '❓'}</div><div class="text-xs font-bold mt-1 text-white">${pref.name}</div><div class="text-[11px] ${owned ? 'text-yellow-300' : 'text-gray-500'}">${owned ? pref.item : '未獲得'}</div>`;
                 grid.appendChild(card);
             });
             showScreen('screen-collection');
         }
-
-        // 初期化
-        window.onload = function () {
-            loadSaveData();
-            renderMap();
-        };
+        window.onload = function () { loadSaveData(); renderMap(); };
     </script>
 </body>
 </html>
